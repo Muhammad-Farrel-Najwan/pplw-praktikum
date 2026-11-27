@@ -2,70 +2,48 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Enums\ContactVerificationPurpose;
-use App\Enums\OtpChannel;
-use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Auth\RegisterRequest;
-use App\Models\User;
-use App\Services\OtpService;
+use App\Models\Roles;
+use App\Models\Users;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
-use Throwable;
 
 class RegisterController extends Controller
 {
     public function create(): View
     {
         return view('auth.register', [
-            'role' => request('role') === 'owner' ? 'owner' : 'user',
+            'roles' => Roles::query()->whereIn('nama', ['user', 'pemilik'])->orderBy('nama')->get(),
         ]);
     }
 
-    public function store(RegisterRequest $request, OtpService $otpService): RedirectResponse
+    public function store(Request $request): RedirectResponse
     {
-        $data = $request->validated();
-        $role = UserRole::from($data['role']);
-
-        $user = User::create([
-            'name' => $data['name'],
-            'email' => $data['email'],
-            'phone' => $data['phone'] ?? null,
-            'password' => $data['password'],
-            'role' => $role,
+        $data = $request->validate([
+            'nama' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'unique:users,email'],
+            'no_hp' => ['nullable', 'string', 'max:30'],
+            'password' => ['required', 'string', 'min:6', 'confirmed'],
+            'role' => ['required', 'in:user,pemilik'],
         ]);
 
-        Auth::login($user);
+        $role = Roles::query()->where('nama', $data['role'])->firstOrFail();
+
+        $pengguna = Users::create([
+            'role_id' => $role->id,
+            'nama' => $data['nama'],
+            'email' => $data['email'],
+            'no_hp' => $data['no_hp'] ?? null,
+            'password' => $data['password'],
+        ]);
+
+        $request->session()->put('pengguna_id', $pengguna->id);
+        $request->session()->put('pengguna_nama', $pengguna->nama);
+        $request->session()->put('pengguna_role', $role->nama);
+        $request->session()->put('pengguna_role_id', $role->id);
         $request->session()->regenerate();
 
-        if ($role === UserRole::Owner) {
-            $this->sendInitialOtp($user, $otpService);
-
-            return redirect()
-                ->route('profile.edit')
-                ->with('status', 'Akun owner berhasil dibuat. Verifikasi email dan nomor telepon untuk dapat mengajukan venue.');
-        }
-
-        return redirect()
-            ->route('dashboard')
-            ->with('status', 'Selamat datang di BookArena.');
-    }
-
-    private function sendInitialOtp(User $user, OtpService $otpService): void
-    {
-        try {
-            $otpService->send($user, OtpChannel::Email, ContactVerificationPurpose::Verify);
-        } catch (Throwable $exception) {
-            report($exception);
-        }
-
-        if ($user->phone !== null) {
-            try {
-                $otpService->send($user, OtpChannel::Phone, ContactVerificationPurpose::Verify);
-            } catch (Throwable $exception) {
-                report($exception);
-            }
-        }
+        return redirect()->route('dashboard')->with('status', 'Akun berhasil dibuat.');
     }
 }

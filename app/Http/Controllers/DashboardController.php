@@ -2,46 +2,41 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\BookingStatus;
-use App\Models\Booking;
+use App\Models\Transaksi;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function index(Request $request): View|RedirectResponse
+    public function index(): View|RedirectResponse
     {
-        $user = $request->user();
+        $pengguna = auth()->user();
 
-        if (! $user->isUser()) {
-            return redirect()->to($user->dashboardRoute());
+        if ($pengguna->namaPeran() === 'admin') {
+            return redirect()->route('admin.dashboard');
         }
 
-        $upcoming = Booking::query()
-            ->forUser($user)
-            ->with(['field.venue', 'field.sport'])
-            ->whereIn('status', [BookingStatus::PendingPayment, BookingStatus::Confirmed])
-            ->orderBy('start_at')
-            ->limit(5)
+        if ($pengguna->namaPeran() === 'pemilik') {
+            return redirect()->route('owner.dashboard');
+        }
+
+        $transaksi = Transaksi::query()
+            ->where('user_id', $pengguna->id)
+            ->with('lapangan.venue')
+            ->latest()
+            ->take(5)
             ->get();
 
-        $history = Booking::query()
-            ->forUser($user)
-            ->with(['field.venue', 'review'])
-            ->whereIn('status', [BookingStatus::Completed, BookingStatus::Cancelled, BookingStatus::Expired])
-            ->latest('start_at')
-            ->limit(5)
-            ->get();
+        $statistik = [
+            'total' => Transaksi::query()->where('user_id', $pengguna->id)->count(),
+            'pending' => Transaksi::query()->where('user_id', $pengguna->id)->where('status', 'pending')->count(),
+            'lunas' => Transaksi::query()->where('user_id', $pengguna->id)->where('status', 'lunas')->count(),
+            'selesai' => Transaksi::query()->where('user_id', $pengguna->id)->where('status', 'selesai')->count(),
+        ];
 
         return view('dashboard', [
-            'upcoming' => $upcoming,
-            'history' => $history,
-            'stats' => [
-                'upcoming' => Booking::query()->forUser($user)->whereIn('status', [BookingStatus::PendingPayment, BookingStatus::Confirmed])->count(),
-                'completed' => Booking::query()->forUser($user)->where('status', BookingStatus::Completed)->count(),
-                'spent' => (int) Booking::query()->forUser($user)->whereIn('status', [BookingStatus::Confirmed, BookingStatus::Completed])->sum('paid_amount'),
-            ],
+            'transaksi' => $transaksi,
+            'statistik' => $statistik,
         ]);
     }
 }

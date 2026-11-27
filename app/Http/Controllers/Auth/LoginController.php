@@ -3,11 +3,10 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Auth\LoginRequest;
+use App\Models\Users;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\View\View;
 
 class LoginController extends Controller
@@ -17,37 +16,33 @@ class LoginController extends Controller
         return view('auth.login');
     }
 
-    public function store(LoginRequest $request): RedirectResponse
+    public function store(Request $request): RedirectResponse
     {
-        $credentials = $request->only('email', 'password');
+        $data = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string'],
+        ]);
 
-        if (! Auth::attempt($credentials, $request->boolean('remember'))) {
-            throw ValidationException::withMessages([
-                'email' => 'Email atau password salah.',
-            ]);
+        $pengguna = Users::query()->with('peran')->where('email', $data['email'])->first();
+
+        if ($pengguna === null || ! Hash::check($data['password'], $pengguna->password)) {
+            return back()
+                ->withErrors(['email' => 'Email atau password salah.'])
+                ->withInput($request->only('email'));
         }
 
+        $request->session()->put('pengguna_id', $pengguna->id);
+        $request->session()->put('pengguna_nama', $pengguna->nama);
+        $request->session()->put('pengguna_role', $pengguna->namaPeran());
+        $request->session()->put('pengguna_role_id', $pengguna->role_id);
         $request->session()->regenerate();
 
-        $user = Auth::user();
-
-        if ($user->isSuspended()) {
-            Auth::logout();
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
-
-            throw ValidationException::withMessages([
-                'email' => 'Akun Anda sedang disuspend. Hubungi Admin untuk informasi lebih lanjut.',
-            ]);
-        }
-
-        return redirect()->intended($user->dashboardRoute());
+        return redirect()->route('dashboard')->with('status', 'Selamat datang, '.$pengguna->nama.'.');
     }
 
     public function destroy(Request $request): RedirectResponse
     {
-        Auth::logout();
-
+        $request->session()->forget(['pengguna_id', 'pengguna_nama', 'pengguna_role', 'pengguna_role_id']);
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

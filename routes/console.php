@@ -1,14 +1,33 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use App\Models\Transaksi;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+Schedule::call(function (): void {
+    $kedaluwarsa = Transaksi::query()
+        ->where('status', 'pending')
+        ->whereNotNull('kedaluwarsa_pada')
+        ->where('kedaluwarsa_pada', '<=', now())
+        ->get();
 
-Schedule::command('bookings:expire-pending')->everyMinute()->withoutOverlapping(10);
-Schedule::command('bookings:cancel-unpaid-dp')->everyMinute()->withoutOverlapping(10);
-Schedule::command('bookings:complete')->everyMinute()->withoutOverlapping(10);
-Schedule::command('bookings:send-settlement-reminders')->everyMinute()->withoutOverlapping(10);
+    foreach ($kedaluwarsa as $transaksi) {
+        $transaksi->detail()->delete();
+        $transaksi->update(['status' => 'batal']);
+    }
+})->everyMinute();
+
+Schedule::call(function (): void {
+    $transaksi = Transaksi::query()
+        ->where('status', 'lunas')
+        ->where('tanggal_main', '<=', today())
+        ->get();
+
+    foreach ($transaksi as $item) {
+        $selesai = Carbon::parse($item->tanggal_main->toDateString().' '.$item->jam_selesai);
+
+        if ($selesai->isPast()) {
+            $item->update(['status' => 'selesai']);
+        }
+    }
+})->everyMinute();

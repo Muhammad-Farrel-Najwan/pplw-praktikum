@@ -5,155 +5,108 @@ use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetPasswordController;
-use App\Http\Controllers\BookingCancellationController;
-use App\Http\Controllers\BookingController;
+use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\FakePaymentController;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\MidtransNotificationController;
-use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\KetersediaanController;
 use App\Http\Controllers\Owner;
-use App\Http\Controllers\PaymentController;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\PembayaranController;
+use App\Http\Controllers\PencarianVenueController;
+use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\RatingController;
 use App\Http\Controllers\TermsController;
-use App\Http\Controllers\VenueAvailabilityController;
+use App\Http\Controllers\TransaksiController;
 use App\Http\Controllers\VenueController;
-use App\Http\Controllers\VenueSearchController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/venues', [VenueSearchController::class, 'index'])->name('venues.index');
-Route::get('/venues/{venue}', [VenueController::class, 'show'])->name('venues.show');
-Route::get('/venues/{venue}/availability', [VenueAvailabilityController::class, 'show'])->name('venues.availability');
-Route::get('/terms', [TermsController::class, 'index'])->name('terms');
-Route::post('/midtrans/notification', [MidtransNotificationController::class, 'handle'])->name('payments.notification');
-
-Route::middleware('guest')->group(function (): void {
-    Route::get('/login', [LoginController::class, 'create'])->name('login');
-    Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:login');
-    Route::get('/register', [RegisterController::class, 'create'])->name('register');
-    Route::post('/register', [RegisterController::class, 'store']);
-    Route::get('/forgot-password', [ForgotPasswordController::class, 'create'])->name('password.request');
-    Route::post('/forgot-password', [ForgotPasswordController::class, 'store'])->name('password.email');
-    Route::get('/reset-password/{token}', [ResetPasswordController::class, 'create'])->name('password.reset');
-    Route::post('/reset-password', [ResetPasswordController::class, 'store'])->name('password.store');
+Route::middleware('isLogin')->group(function (): void {
+    Route::get('/', [BerandaController::class, 'index'])->name('home');
+    Route::get('/venue', [PencarianVenueController::class, 'index'])->name('venue.index');
+    Route::get('/venue/{venue}', [VenueController::class, 'show'])->name('venue.show');
+    Route::get('/venue/{venue}/ketersediaan', [KetersediaanController::class, 'show'])->name('venue.ketersediaan');
+    Route::get('/syarat', [TermsController::class, 'index'])->name('terms');
 });
 
-Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
+Route::get('/login', [LoginController::class, 'create'])->name('login');
+Route::post('/login', [LoginController::class, 'store'])->name('login.store');
+Route::get('/register', [RegisterController::class, 'create'])->name('register');
+Route::post('/register', [RegisterController::class, 'store'])->name('register.store');
+Route::get('/lupa-password', [ForgotPasswordController::class, 'create'])->name('password.request');
+Route::post('/lupa-password', [ForgotPasswordController::class, 'store'])->name('password.email');
+Route::get('/reset-password/{token}', [ResetPasswordController::class, 'create'])->name('password.reset');
+Route::post('/reset-password', [ResetPasswordController::class, 'store'])->name('password.store');
 
-Route::middleware('auth')->group(function (): void {
+Route::post('/logout', [LoginController::class, 'destroy'])->middleware('cek.login')->name('logout');
+
+Route::middleware('cek.login')->group(function (): void {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::get('/bookings', [BookingController::class, 'index'])->name('bookings.index');
-    Route::post('/bookings', [BookingController::class, 'store'])->middleware('throttle:booking')->name('bookings.store');
-    Route::get('/bookings/{booking}', [BookingController::class, 'show'])->name('bookings.show');
-    Route::post('/bookings/{booking}/cancel', [BookingCancellationController::class, 'store'])->name('bookings.cancel');
-    Route::post('/bookings/{booking}/review', [ReviewController::class, 'store'])->name('bookings.review');
+    Route::get('/transaksi', [TransaksiController::class, 'index'])->name('transaksi.index');
+    Route::post('/transaksi', [TransaksiController::class, 'store'])->name('transaksi.store');
+    Route::get('/transaksi/{transaksi}', [TransaksiController::class, 'show'])->name('transaksi.show');
+    Route::post('/transaksi/{transaksi}/batal', [TransaksiController::class, 'batal'])->name('transaksi.batal');
 
-    Route::get('/bookings/{booking}/pay', [PaymentController::class, 'create'])->name('payments.create');
-    Route::post('/bookings/{booking}/pay', [PaymentController::class, 'store'])->name('payments.store');
-    Route::post('/bookings/{booking}/settle', [PaymentController::class, 'settle'])->name('payments.settle');
+    Route::get('/transaksi/{transaksi}/bayar', [PembayaranController::class, 'create'])->name('pembayaran.create');
+    Route::post('/transaksi/{transaksi}/bayar', [PembayaranController::class, 'bayar'])->name('pembayaran.bayar');
 
-    Route::get('/payments/fake/{payment}', [FakePaymentController::class, 'show'])->name('payments.fake');
-    Route::post('/payments/fake/{payment}/complete', [FakePaymentController::class, 'complete'])->name('payments.fake.complete');
+    Route::post('/transaksi/{transaksi}/rating', [RatingController::class, 'store'])->name('rating.store');
 
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::post('/profile/otp', [ProfileController::class, 'sendOtp'])->middleware('throttle:otp')->name('profile.otp.send');
-    Route::post('/profile/otp/verify', [ProfileController::class, 'verifyOtp'])->name('profile.otp.verify');
-    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
-
-    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
-    Route::post('/notifications/read-all', [NotificationController::class, 'markAllRead'])->name('notifications.read-all');
-    Route::post('/notifications/{id}/read', [NotificationController::class, 'markRead'])->name('notifications.read');
+    Route::get('/profil', [ProfilController::class, 'edit'])->name('profil.edit');
+    Route::put('/profil', [ProfilController::class, 'update'])->name('profil.update');
+    Route::put('/profil/password', [ProfilController::class, 'updatePassword'])->name('profil.password');
 });
 
-Route::middleware(['auth', 'role:owner'])->prefix('owner')->name('owner.')->group(function (): void {
+Route::middleware(['cek.login', 'cek.role:pemilik'])->prefix('owner')->name('owner.')->group(function (): void {
     Route::get('/', [Owner\DashboardController::class, 'index'])->name('dashboard');
 
-    Route::get('/venues', [Owner\VenueController::class, 'index'])->name('venues.index');
-    Route::get('/venues/create', [Owner\VenueController::class, 'create'])->name('venues.create');
-    Route::post('/venues', [Owner\VenueController::class, 'store'])->name('venues.store');
-    Route::get('/venues/{venue}', [Owner\VenueController::class, 'show'])->name('venues.show');
-    Route::get('/venues/{venue}/edit', [Owner\VenueController::class, 'edit'])->name('venues.edit');
-    Route::put('/venues/{venue}', [Owner\VenueController::class, 'update'])->name('venues.update');
-    Route::delete('/venues/{venue}', [Owner\VenueController::class, 'destroy'])->name('venues.destroy');
-    Route::post('/venues/{venue}/submit', [Owner\VenueController::class, 'submit'])->name('venues.submit');
-    Route::post('/venues/{venue}/photos', [Owner\VenueController::class, 'storePhoto'])->name('venues.photos.store');
-    Route::delete('/venues/{venue}/photos/{photo}', [Owner\VenueController::class, 'destroyPhoto'])->name('venues.photos.destroy');
+    Route::get('/venue', [Owner\VenueController::class, 'index'])->name('venue.index');
+    Route::get('/venue/create', [Owner\VenueController::class, 'create'])->name('venue.create');
+    Route::post('/venue', [Owner\VenueController::class, 'store'])->name('venue.store');
+    Route::get('/venue/{venue}/edit', [Owner\VenueController::class, 'edit'])->name('venue.edit');
+    Route::put('/venue/{venue}', [Owner\VenueController::class, 'update'])->name('venue.update');
+    Route::delete('/venue/{venue}', [Owner\VenueController::class, 'destroy'])->name('venue.destroy');
 
-    Route::get('/venues/{venue}/fields/create', [Owner\FieldController::class, 'create'])->name('fields.create');
-    Route::post('/venues/{venue}/fields', [Owner\FieldController::class, 'store'])->name('fields.store');
-    Route::get('/venues/{venue}/fields/{field}/edit', [Owner\FieldController::class, 'edit'])->name('fields.edit');
-    Route::put('/venues/{venue}/fields/{field}', [Owner\FieldController::class, 'update'])->name('fields.update');
-    Route::delete('/venues/{venue}/fields/{field}', [Owner\FieldController::class, 'destroy'])->name('fields.destroy');
-    Route::get('/venues/{venue}/fields/{field}/deactivate', [Owner\FieldController::class, 'deactivate'])->name('fields.deactivate');
-    Route::post('/venues/{venue}/fields/{field}/deactivate', [Owner\FieldController::class, 'confirmDeactivate'])->name('fields.deactivate.confirm');
-    Route::put('/venues/{venue}/fields/{field}/operating-hours', [Owner\FieldController::class, 'updateOperatingHours'])->name('fields.operating-hours');
-    Route::post('/venues/{venue}/fields/{field}/closures', [Owner\FieldController::class, 'storeClosure'])->name('fields.closures.store');
-    Route::delete('/venues/{venue}/fields/{field}/closures/{closure}', [Owner\FieldController::class, 'destroyClosure'])->name('fields.closures.destroy');
-    Route::post('/venues/{venue}/fields/{field}/photos', [Owner\FieldController::class, 'storePhoto'])->name('fields.photos.store');
-    Route::delete('/venues/{venue}/fields/{field}/photos/{photo}', [Owner\FieldController::class, 'destroyPhoto'])->name('fields.photos.destroy');
+    Route::get('/lapangan', [Owner\LapanganController::class, 'index'])->name('lapangan.index');
+    Route::get('/lapangan/create', [Owner\LapanganController::class, 'create'])->name('lapangan.create');
+    Route::post('/lapangan', [Owner\LapanganController::class, 'store'])->name('lapangan.store');
+    Route::get('/lapangan/{lapangan}/edit', [Owner\LapanganController::class, 'edit'])->name('lapangan.edit');
+    Route::put('/lapangan/{lapangan}', [Owner\LapanganController::class, 'update'])->name('lapangan.update');
+    Route::delete('/lapangan/{lapangan}', [Owner\LapanganController::class, 'destroy'])->name('lapangan.destroy');
 
-    Route::get('/calendar', [Owner\CalendarController::class, 'index'])->name('calendar.index');
+    Route::get('/jadwal', [Owner\JadwalController::class, 'index'])->name('jadwal.index');
+    Route::put('/jadwal/{venue}', [Owner\JadwalController::class, 'update'])->name('jadwal.update');
 
-    Route::get('/bookings', [Owner\BookingController::class, 'index'])->name('bookings.index');
-    Route::get('/bookings/create', [Owner\BookingController::class, 'create'])->name('bookings.create');
-    Route::post('/bookings', [Owner\BookingController::class, 'store'])->name('bookings.store');
-    Route::get('/bookings/{booking}', [Owner\BookingController::class, 'show'])->name('bookings.show');
-    Route::post('/bookings/{booking}/cancel', [Owner\BookingController::class, 'cancel'])->name('bookings.cancel');
+    Route::get('/transaksi', [Owner\TransaksiController::class, 'index'])->name('transaksi.index');
+    Route::get('/transaksi/create', [Owner\TransaksiController::class, 'create'])->name('transaksi.create');
+    Route::post('/transaksi', [Owner\TransaksiController::class, 'store'])->name('transaksi.store');
+    Route::get('/transaksi/{transaksi}', [Owner\TransaksiController::class, 'show'])->name('transaksi.show');
+    Route::post('/transaksi/{transaksi}/batal', [Owner\TransaksiController::class, 'batal'])->name('transaksi.batal');
 
-    Route::get('/reviews', [Owner\ReviewController::class, 'index'])->name('reviews.index');
-    Route::post('/reviews/{review}/reply', [Owner\ReviewController::class, 'reply'])->name('reviews.reply');
-
-    Route::get('/earnings', [Owner\EarningsController::class, 'index'])->name('earnings.index');
+    Route::get('/rating', [Owner\RatingController::class, 'index'])->name('rating.index');
 });
 
-Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function (): void {
+Route::middleware(['cek.login', 'cek.role:admin'])->prefix('admin')->name('admin.')->group(function (): void {
     Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
 
-    Route::get('/venues', [Admin\VenueController::class, 'index'])->name('venues.index');
-    Route::get('/venues/{venue}', [Admin\VenueController::class, 'show'])->name('venues.show');
-    Route::post('/venues/{venue}/approve', [Admin\VenueController::class, 'approve'])->name('venues.approve');
-    Route::post('/venues/{venue}/reject', [Admin\VenueController::class, 'reject'])->name('venues.reject');
-    Route::post('/venues/{venue}/suspend', [Admin\VenueController::class, 'suspend'])->name('venues.suspend');
-    Route::post('/venues/{venue}/activate', [Admin\VenueController::class, 'activate'])->name('venues.activate');
+    Route::get('/pengguna', [Admin\PenggunaController::class, 'index'])->name('pengguna.index');
+    Route::put('/pengguna/{pengguna}/role', [Admin\PenggunaController::class, 'updateRole'])->name('pengguna.role');
 
-    Route::get('/change-requests', [Admin\ChangeRequestController::class, 'index'])->name('change-requests.index');
-    Route::post('/change-requests/{changeRequest}/approve', [Admin\ChangeRequestController::class, 'approve'])->name('change-requests.approve');
-    Route::post('/change-requests/{changeRequest}/reject', [Admin\ChangeRequestController::class, 'reject'])->name('change-requests.reject');
+    Route::get('/venue', [Admin\VenueController::class, 'index'])->name('venue.index');
+    Route::get('/venue/{venue}', [Admin\VenueController::class, 'show'])->name('venue.show');
+    Route::post('/venue/{venue}/toggle', [Admin\VenueController::class, 'toggle'])->name('venue.toggle');
 
-    Route::get('/users', [Admin\UserController::class, 'index'])->name('users.index');
-    Route::post('/users/{user}/suspend', [Admin\UserController::class, 'suspend'])->name('users.suspend');
-    Route::post('/users/{user}/activate', [Admin\UserController::class, 'activate'])->name('users.activate');
+    Route::get('/jenis-lapangan', [Admin\JenisLapanganController::class, 'index'])->name('jenis.index');
+    Route::post('/jenis-lapangan', [Admin\JenisLapanganController::class, 'store'])->name('jenis.store');
+    Route::put('/jenis-lapangan/{jenis}', [Admin\JenisLapanganController::class, 'update'])->name('jenis.update');
+    Route::delete('/jenis-lapangan/{jenis}', [Admin\JenisLapanganController::class, 'destroy'])->name('jenis.destroy');
 
-    Route::get('/sports', [Admin\SportController::class, 'index'])->name('sports.index');
-    Route::post('/sports', [Admin\SportController::class, 'store'])->name('sports.store');
-    Route::put('/sports/{sport}', [Admin\SportController::class, 'update'])->name('sports.update');
-    Route::delete('/sports/{sport}', [Admin\SportController::class, 'destroy'])->name('sports.destroy');
+    Route::get('/wilayah', [Admin\WilayahController::class, 'index'])->name('wilayah.index');
+    Route::post('/wilayah/provinsi', [Admin\WilayahController::class, 'storeProvinsi'])->name('wilayah.provinsi');
+    Route::post('/wilayah/kota', [Admin\WilayahController::class, 'storeKota'])->name('wilayah.kota');
+    Route::post('/wilayah/kecamatan', [Admin\WilayahController::class, 'storeKecamatan'])->name('wilayah.kecamatan');
 
-    Route::get('/facilities', [Admin\FacilityController::class, 'index'])->name('facilities.index');
-    Route::post('/facilities', [Admin\FacilityController::class, 'store'])->name('facilities.store');
-    Route::put('/facilities/{facility}', [Admin\FacilityController::class, 'update'])->name('facilities.update');
-    Route::delete('/facilities/{facility}', [Admin\FacilityController::class, 'destroy'])->name('facilities.destroy');
+    Route::get('/transaksi', [Admin\TransaksiController::class, 'index'])->name('transaksi.index');
+    Route::get('/transaksi/{transaksi}', [Admin\TransaksiController::class, 'show'])->name('transaksi.show');
 
-    Route::get('/bookings', [Admin\BookingController::class, 'index'])->name('bookings.index');
-    Route::get('/bookings/{booking}', [Admin\BookingController::class, 'show'])->name('bookings.show');
-    Route::post('/bookings/{booking}/cancel', [Admin\BookingController::class, 'cancel'])->name('bookings.cancel');
-
-    Route::get('/payments', [Admin\PaymentController::class, 'index'])->name('payments.index');
-
-    Route::get('/refunds', [Admin\RefundController::class, 'index'])->name('refunds.index');
-    Route::post('/refunds/{refund}/retry', [Admin\RefundController::class, 'retry'])->name('refunds.retry');
-    Route::post('/refunds/{refund}/manual-success', [Admin\RefundController::class, 'manualSuccess'])->name('refunds.manual-success');
-
-    Route::get('/payouts', [Admin\PayoutController::class, 'index'])->name('payouts.index');
-    Route::post('/payouts', [Admin\PayoutController::class, 'store'])->name('payouts.store');
-
-    Route::get('/audit-logs', [Admin\AuditLogController::class, 'index'])->name('audit-logs.index');
-
-    Route::get('/reviews', [Admin\ReviewController::class, 'index'])->name('reviews.index');
-    Route::post('/reviews/{review}/hide', [Admin\ReviewController::class, 'hide'])->name('reviews.hide');
-    Route::post('/reviews/{review}/unhide', [Admin\ReviewController::class, 'unhide'])->name('reviews.unhide');
+    Route::get('/pembayaran', [Admin\PembayaranController::class, 'index'])->name('pembayaran.index');
+    Route::get('/rating', [Admin\RatingController::class, 'index'])->name('rating.index');
 });

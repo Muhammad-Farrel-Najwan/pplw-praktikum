@@ -1,12 +1,12 @@
 @extends('layouts.guest')
 
 @section('title', 'Masuk')
-@section('subtitle', 'Masuk untuk mengelola booking dan venue Anda.')
+@section('subtitle', 'Masuk untuk mengelola transaksi dan venue Anda.')
 
 @section('content')
     <h1 class="text-xl font-bold text-ink-900">Masuk ke akun</h1>
 
-    <form method="POST" action="{{ route('login') }}" class="mt-6 space-y-4">
+    <form method="POST" action="{{ route('login.store') }}" class="mt-6 space-y-4">
         @csrf
 
         <div>
@@ -24,11 +24,6 @@
             @error('password') <p class="form-error">{{ $message }}</p> @enderror
         </div>
 
-        <label class="flex items-center gap-2 text-sm text-ink-600">
-            <input type="checkbox" name="remember" value="1" class="rounded border-ink-300 text-brand-600 focus:ring-brand-500">
-            Ingat saya
-        </label>
-
         <button type="submit" class="btn-primary w-full">Masuk</button>
     </form>
 
@@ -38,9 +33,9 @@
     </p>
 
     <div class="mt-6 rounded-xl bg-ink-50 p-3 text-xs text-ink-500">
-        <p class="font-semibold text-ink-700">Akun demo</p>
-        <p class="mt-1">Admin: admin@bookarena.test / password</p>
-        <p>Owner: owner@bookarena.test / password</p>
-        <p>User: user@bookarena.test / password</p>
+        <p class="font-semibold text-ink-700">Akun contoh (password: password)</p>
+        <p class="mt-1">Admin: admin@bookarena.test</p>
+        <p>Pemilik: owner@bookarena.test</p>
+        <p>Pengguna: user@bookarena.test</p>
     </div>
 @endsection

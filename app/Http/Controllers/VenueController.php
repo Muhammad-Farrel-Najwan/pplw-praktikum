@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Roles;
 use App\Models\Venue;
 use Illuminate\View\View;
 
@@ -9,35 +10,29 @@ class VenueController extends Controller
 {
     public function show(Venue $venue): View
     {
-        $user = request()->user();
-
-        $canPreview = $user !== null && ($user->isAdmin() || $venue->owner_id === $user->id);
-
-        if (! $venue->isPublished() && ! $canPreview) {
-            abort(404);
-        }
+        abort_unless($venue->status === 'aktif', 404);
 
         $venue->load([
-            'city.province',
-            'photos',
-            'activePhotos',
-            'activeFields.sport',
-            'activeFields.photos',
-            'activeFields.facilities',
-            'activeFields.operatingHours',
+            'kecamatan.kota.provinsi',
+            'foto',
+            'jadwal',
+            'lapangan' => fn ($query) => $query->where('status', 'aktif')->with(['jenis', 'rating']),
         ]);
 
-        $reviews = $venue->visibleReviews()
-            ->with('user')
-            ->latest()
-            ->limit(6)
-            ->get();
+        $semuaRating = $venue->lapangan->flatMap(fn ($lapangan) => $lapangan->rating);
 
-        return view('venues.show', [
+        $data = [
             'venue' => $venue,
-            'reviews' => $reviews,
-            'averageRating' => $venue->visibleReviews()->avg('rating'),
-            'reviewCount' => $venue->visibleReviews()->count(),
-        ]);
+            'ratingRata' => $semuaRating->count() > 0 ? round((float) $semuaRating->avg('nilai'), 1) : null,
+            'jumlahRating' => $semuaRating->count(),
+        ];
+
+        $idRoleUser = Roles::query()->where('nama', 'user')->value('id');
+
+        if (session('pengguna_role_id') === $idRoleUser) {
+            return view('user.venues.show', $data);
+        }
+
+        return view('guest.venues.show', $data);
     }
 }

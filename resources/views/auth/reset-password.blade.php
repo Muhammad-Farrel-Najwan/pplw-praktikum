@@ -18,7 +18,7 @@
 
         <div>
             <label for="password" class="form-label">Password baru</label>
-            <input id="password" name="password" type="password" required class="form-input" placeholder="Minimal 8 karakter">
+            <input id="password" name="password" type="password" required class="form-input" placeholder="Minimal 6 karakter">
             @error('password') <p class="form-error">{{ $message }}</p> @enderror
         </div>
 

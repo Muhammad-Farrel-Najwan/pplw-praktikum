@@ -6,25 +6,22 @@
 @section('content')
     <h1 class="text-xl font-bold text-ink-900">Buat akun baru</h1>
 
-    <div class="mt-4 grid grid-cols-2 gap-2 rounded-xl bg-ink-100 p-1">
-        <a href="{{ route('register', ['role' => 'user']) }}" class="rounded-lg px-3 py-2 text-center text-sm font-semibold {{ $role === 'user' ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-500 hover:text-ink-700' }}">Pengguna</a>
-        <a href="{{ route('register', ['role' => 'owner']) }}" class="rounded-lg px-3 py-2 text-center text-sm font-semibold {{ $role === 'owner' ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-500 hover:text-ink-700' }}">Pemilik Venue</a>
-    </div>
-
-    @if ($role === 'owner')
-        <div class="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-800">
-            Akun pemilik wajib memverifikasi email dan nomor telepon via OTP sebelum dapat mengajukan publikasi venue.
-        </div>
-    @endif
-
-    <form method="POST" action="{{ route('register') }}" class="mt-6 space-y-4">
+    <form method="POST" action="{{ route('register.store') }}" class="mt-6 space-y-4">
         @csrf
-        <input type="hidden" name="role" value="{{ $role }}">
 
         <div>
-            <label for="name" class="form-label">Nama lengkap</label>
-            <input id="name" name="name" type="text" value="{{ old('name') }}" required autofocus autocomplete="name" class="form-input" placeholder="Nama Anda">
-            @error('name') <p class="form-error">{{ $message }}</p> @enderror
+            <label for="role" class="form-label">Daftar sebagai</label>
+            <select id="role" name="role" class="form-input" required>
+                <option value="user" @selected(old('role', request('role', 'user')) === 'user')>Pengguna</option>
+                <option value="pemilik" @selected(old('role') === 'pemilik')>Pemilik Venue</option>
+            </select>
+            @error('role') <p class="form-error">{{ $message }}</p> @enderror
+        </div>
+
+        <div>
+            <label for="nama" class="form-label">Nama lengkap</label>
+            <input id="nama" name="nama" type="text" value="{{ old('nama') }}" required autofocus autocomplete="name" class="form-input" placeholder="Nama Anda">
+            @error('nama') <p class="form-error">{{ $message }}</p> @enderror
         </div>
 
         <div>
@@ -34,14 +31,14 @@
         </div>
 
         <div>
-            <label for="phone" class="form-label">Nomor telepon {{ $role === 'owner' ? '' : '(opsional)' }}</label>
-            <input id="phone" name="phone" type="tel" value="{{ old('phone') }}" {{ $role === 'owner' ? 'required' : '' }} autocomplete="tel" class="form-input" placeholder="08xxxxxxxxxx">
-            @error('phone') <p class="form-error">{{ $message }}</p> @enderror
+            <label for="no_hp" class="form-label">Nomor telepon (opsional)</label>
+            <input id="no_hp" name="no_hp" type="tel" value="{{ old('no_hp') }}" autocomplete="tel" class="form-input" placeholder="08xxxxxxxxxx">
+            @error('no_hp') <p class="form-error">{{ $message }}</p> @enderror
         </div>
 
         <div>
             <label for="password" class="form-label">Password</label>
-            <input id="password" name="password" type="password" required autocomplete="new-password" class="form-input" placeholder="Minimal 8 karakter">
+            <input id="password" name="password" type="password" required autocomplete="new-password" class="form-input" placeholder="Minimal 6 karakter">
             @error('password') <p class="form-error">{{ $message }}</p> @enderror
         </div>
 

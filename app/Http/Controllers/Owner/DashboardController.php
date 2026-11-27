@@ -2,53 +2,40 @@
 
 namespace App\Http\Controllers\Owner;
 
-use App\Enums\BookingStatus;
-use App\Enums\PaymentType;
 use App\Http\Controllers\Controller;
-use App\Models\Booking;
-use App\Models\Field;
-use App\Services\OwnerEarningsService;
-use Illuminate\Http\Request;
+use App\Models\Lapangan;
+use App\Models\Pembayaran;
+use App\Models\Transaksi;
+use App\Models\Venue;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function index(Request $request, OwnerEarningsService $earnings): View
+    public function index(): View
     {
-        $owner = $request->user();
+        $owner = auth()->user();
 
-        $todayBookings = Booking::query()
-            ->forOwner($owner)
-            ->with(['field.venue', 'user'])
-            ->whereDate('start_at', today())
-            ->orderBy('start_at')
-            ->get();
+        $venueIds = Venue::query()->where('owner_id', $owner->id)->pluck('id');
+        $lapanganIds = Lapangan::query()->whereIn('venue_id', $venueIds)->pluck('id');
+        $transaksiIds = Transaksi::query()->whereIn('lapangan_id', $lapanganIds)->pluck('id');
 
-        $upcoming = Booking::query()
-            ->forOwner($owner)
-            ->with(['field.venue', 'user'])
-            ->whereIn('status', [BookingStatus::PendingPayment, BookingStatus::Confirmed])
-            ->where('start_at', '>=', now())
-            ->orderBy('start_at')
-            ->limit(8)
+        $statistik = [
+            'venue' => $venueIds->count(),
+            'lapangan' => $lapanganIds->count(),
+            'transaksi' => $transaksiIds->count(),
+            'pendapatan' => Pembayaran::query()->whereIn('transaksi_id', $transaksiIds)->sum('jumlah'),
+        ];
+
+        $transaksiTerbaru = Transaksi::query()
+            ->whereIn('lapangan_id', $lapanganIds)
+            ->with('lapangan.venue')
+            ->latest()
+            ->take(5)
             ->get();
 
         return view('owner.dashboard', [
-            'stats' => [
-                'venues' => $owner->venues()->count(),
-                'fields' => Field::query()->whereHas('venue', fn ($query) => $query->where('owner_id', $owner->id))->where('is_active', true)->count(),
-                'today' => $todayBookings->count(),
-                'balance' => $earnings->summary($owner)['balance'],
-            ],
-            'todayBookings' => $todayBookings,
-            'upcoming' => $upcoming,
-            'pendingVenues' => $owner->venues()->where('status', 'pending_approval')->count(),
-            'pendingSettlements' => Booking::query()
-                ->forOwner($owner)
-                ->where('status', BookingStatus::Confirmed)
-                ->where('payment_type', PaymentType::Dp)
-                ->whereColumn('paid_amount', '<', 'total_price')
-                ->count(),
+            'statistik' => $statistik,
+            'transaksiTerbaru' => $transaksiTerbaru,
         ]);
     }
 }
