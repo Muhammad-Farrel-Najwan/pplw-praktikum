@@ -87,8 +87,8 @@ Route::middleware(['cek.login', 'cek.role:pemilik'])->prefix('owner')->name('own
 Route::middleware(['cek.login', 'cek.role:admin'])->prefix('admin')->name('admin.')->group(function (): void {
     Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
 
-    Route::get('/pengguna', [Admin\PenggunaController::class, 'index'])->name('pengguna.index');
-    Route::put('/pengguna/{pengguna}/role', [Admin\PenggunaController::class, 'updateRole'])->name('pengguna.role');
+    Route::get('/users', [Admin\UsersController::class, 'index'])->name('users.index');
+    Route::put('/users/{user}/role', [Admin\UsersController::class, 'updateRole'])->name('users.role');
 
     Route::get('/venue', [Admin\VenueController::class, 'index'])->name('venue.index');
     Route::get('/venue/{venue}', [Admin\VenueController::class, 'show'])->name('venue.show');

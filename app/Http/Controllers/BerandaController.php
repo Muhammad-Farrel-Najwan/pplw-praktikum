@@ -31,7 +31,7 @@ class BerandaController extends Controller
 
         $idRoleUser = Roles::query()->where('nama', 'user')->value('id');
 
-        if (session('pengguna_role_id') === $idRoleUser) {
+        if (session('users_role_id') === $idRoleUser) {
             return view('user.home', $data);
         }
 

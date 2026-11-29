@@ -26,9 +26,9 @@ class ResetPasswordController extends Controller
             'password' => ['required', 'string', 'min:6', 'confirmed'],
         ]);
 
-        $status = Password::reset($data, function ($pengguna, $password): void {
-            $pengguna->password = $password;
-            $pengguna->save();
+        $status = Password::reset($data, function ($user, $password): void {
+            $user->password = $password;
+            $user->save();
         });
 
         return $status === Password::PASSWORD_RESET

@@ -4,16 +4,16 @@
 @section('title', 'Semua Rating')
 
 @section('content')
-    <x-page-header title="Rating" description="Ulasan pengguna untuk lapangan." />
+    <x-page-header title="Rating" description="Ulasan user untuk lapangan." />
 
     <div class="table-wrap">
         <table class="table">
-            <thead><tr><th>Venue / Lapangan</th><th>Pengguna</th><th>Transaksi</th><th>Nilai</th><th>Komentar</th></tr></thead>
+            <thead><tr><th>Venue / Lapangan</th><th>User</th><th>Transaksi</th><th>Nilai</th><th>Komentar</th></tr></thead>
             <tbody>
                 @forelse ($rating as $item)
                     <tr>
                         <td>{{ $item->lapangan->venue->nama }}<span class="block text-xs text-ink-400">{{ $item->lapangan->nama }}</span></td>
-                        <td>{{ $item->pengguna?->nama ?? '-' }}</td>
+                        <td>{{ $item->users?->nama ?? '-' }}</td>
                         <td>{{ $item->transaksi->kode }}</td>
                         <td class="font-semibold text-amber-600">★ {{ $item->nilai }}</td>
                         <td class="max-w-md whitespace-normal">{{ $item->komentar ?: '-' }}</td>

@@ -11,7 +11,7 @@ class PembayaranController extends Controller
     public function index(): View
     {
         $pembayaran = Pembayaran::query()
-            ->with(['transaksi.lapangan.venue', 'transaksi.pengguna'])
+            ->with(['transaksi.lapangan.venue', 'transaksi.users'])
             ->latest()
             ->paginate(15);
 

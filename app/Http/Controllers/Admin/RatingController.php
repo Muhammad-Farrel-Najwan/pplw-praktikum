@@ -11,7 +11,7 @@ class RatingController extends Controller
     public function index(): View
     {
         $rating = Rating::query()
-            ->with(['lapangan.venue', 'pengguna', 'transaksi'])
+            ->with(['lapangan.venue', 'users', 'transaksi'])
             ->latest()
             ->paginate(15);
 

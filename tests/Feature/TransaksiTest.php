@@ -110,10 +110,10 @@ class TransaksiTest extends TestCase
         $this->assertSame(1, Pembayaran::query()->where('transaksi_id', $transaksi->id)->count());
     }
 
-    public function test_pengguna_tidak_bisa_melihat_transaksi_orang_lain(): void
+    public function test_user_tidak_bisa_melihat_transaksi_orang_lain(): void
     {
-        $penggunaLain = Users::query()->where('email', 'user2@bookarena.test')->firstOrFail();
-        $transaksi = Transaksi::query()->where('user_id', $penggunaLain->id)->firstOrFail();
+        $userLain = Users::query()->where('email', 'user2@bookarena.test')->firstOrFail();
+        $transaksi = Transaksi::query()->where('user_id', $userLain->id)->firstOrFail();
 
         $this->get(route('transaksi.show', $transaksi))->assertForbidden();
     }

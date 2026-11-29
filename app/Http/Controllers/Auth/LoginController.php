@@ -23,26 +23,26 @@ class LoginController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        $pengguna = Users::query()->with('peran')->where('email', $data['email'])->first();
+        $user = Users::query()->with('roles')->where('email', $data['email'])->first();
 
-        if ($pengguna === null || ! Hash::check($data['password'], $pengguna->password)) {
+        if ($user === null || ! Hash::check($data['password'], $user->password)) {
             return back()
                 ->withErrors(['email' => 'Email atau password salah.'])
                 ->withInput($request->only('email'));
         }
 
-        $request->session()->put('pengguna_id', $pengguna->id);
-        $request->session()->put('pengguna_nama', $pengguna->nama);
-        $request->session()->put('pengguna_role', $pengguna->namaPeran());
-        $request->session()->put('pengguna_role_id', $pengguna->role_id);
+        $request->session()->put('users_id', $user->id);
+        $request->session()->put('users_nama', $user->nama);
+        $request->session()->put('users_role', $user->namaRole());
+        $request->session()->put('users_role_id', $user->role_id);
         $request->session()->regenerate();
 
-        return redirect()->route('dashboard')->with('status', 'Selamat datang, '.$pengguna->nama.'.');
+        return redirect()->route('dashboard')->with('status', 'Selamat datang, '.$user->nama.'.');
     }
 
     public function destroy(Request $request): RedirectResponse
     {
-        $request->session()->forget(['pengguna_id', 'pengguna_nama', 'pengguna_role', 'pengguna_role_id']);
+        $request->session()->forget(['users_id', 'users_nama', 'users_role', 'users_role_id']);
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

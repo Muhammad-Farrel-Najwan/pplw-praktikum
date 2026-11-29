@@ -30,7 +30,7 @@ class RegisterController extends Controller
 
         $role = Roles::query()->where('nama', $data['role'])->firstOrFail();
 
-        $pengguna = Users::create([
+        $user = Users::create([
             'role_id' => $role->id,
             'nama' => $data['nama'],
             'email' => $data['email'],
@@ -38,10 +38,10 @@ class RegisterController extends Controller
             'password' => $data['password'],
         ]);
 
-        $request->session()->put('pengguna_id', $pengguna->id);
-        $request->session()->put('pengguna_nama', $pengguna->nama);
-        $request->session()->put('pengguna_role', $role->nama);
-        $request->session()->put('pengguna_role_id', $role->id);
+        $request->session()->put('users_id', $user->id);
+        $request->session()->put('users_nama', $user->nama);
+        $request->session()->put('users_role', $role->nama);
+        $request->session()->put('users_role_id', $role->id);
         $request->session()->regenerate();
 
         return redirect()->route('dashboard')->with('status', 'Akun berhasil dibuat.');

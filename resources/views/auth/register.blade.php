@@ -12,7 +12,7 @@
         <div>
             <label for="role" class="form-label">Daftar sebagai</label>
             <select id="role" name="role" class="form-input" required>
-                <option value="user" @selected(old('role', request('role', 'user')) === 'user')>Pengguna</option>
+                <option value="user" @selected(old('role', request('role', 'user')) === 'user')>User</option>
                 <option value="pemilik" @selected(old('role') === 'pemilik')>Pemilik Venue</option>
             </select>
             @error('role') <p class="form-error">{{ $message }}</p> @enderror

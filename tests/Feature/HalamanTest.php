@@ -40,7 +40,7 @@ class HalamanTest extends TestCase
         $this->get(route('terms'))->assertViewIs('guest.terms');
     }
 
-    public function test_halaman_publik_pengguna_menggunakan_view_user(): void
+    public function test_halaman_publik_user_menggunakan_view_user(): void
     {
         $this->masuk('user@bookarena.test');
         $venue = Venue::query()->where('status', 'aktif')->firstOrFail();
@@ -63,7 +63,7 @@ class HalamanTest extends TestCase
         $this->get(route('venue.index'))->assertRedirect(route('owner.dashboard'));
     }
 
-    public function test_halaman_pengguna_bisa_diakses(): void
+    public function test_halaman_user_bisa_diakses(): void
     {
         $this->masuk('user@bookarena.test');
         $transaksi = Transaksi::query()->where('user_id', Users::query()->where('email', 'user@bookarena.test')->value('id'))->firstOrFail();
@@ -106,7 +106,7 @@ class HalamanTest extends TestCase
 
         foreach ([
             '/admin',
-            '/admin/pengguna',
+            '/admin/users',
             '/admin/venue',
             '/admin/venue/'.$venue->id,
             '/admin/wilayah',

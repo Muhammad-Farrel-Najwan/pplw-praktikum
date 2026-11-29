@@ -13,22 +13,22 @@ class ProfilController extends Controller
     public function edit(): View
     {
         return view('profil.edit', [
-            'pengguna' => auth()->user(),
+            'user' => auth()->user(),
         ]);
     }
 
     public function update(Request $request): RedirectResponse
     {
-        $pengguna = auth()->user();
+        $user = auth()->user();
 
         $data = $request->validate([
             'nama' => ['required', 'string', 'max:100'],
-            'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($pengguna->id)],
+            'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($user->id)],
             'no_hp' => ['nullable', 'string', 'max:30'],
         ]);
 
-        $pengguna->update($data);
-        $request->session()->put('pengguna_nama', $pengguna->nama);
+        $user->update($data);
+        $request->session()->put('users_nama', $user->nama);
 
         return back()->with('status', 'Profil berhasil diperbarui.');
     }
@@ -40,13 +40,13 @@ class ProfilController extends Controller
             'password' => ['required', 'string', 'min:6', 'confirmed'],
         ]);
 
-        $pengguna = auth()->user();
+        $user = auth()->user();
 
-        if (! Hash::check($data['password_lama'], $pengguna->password)) {
+        if (! Hash::check($data['password_lama'], $user->password)) {
             return back()->withErrors(['password_lama' => 'Password lama tidak sesuai.']);
         }
 
-        $pengguna->update(['password' => $data['password']]);
+        $user->update(['password' => $data['password']]);
 
         return back()->with('status', 'Password berhasil diubah.');
     }

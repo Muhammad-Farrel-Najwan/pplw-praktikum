@@ -36,6 +36,6 @@
         <p class="font-semibold text-ink-700">Akun contoh (password: password)</p>
         <p class="mt-1">Admin: admin@bookarena.test</p>
         <p>Pemilik: owner@bookarena.test</p>
-        <p>Pengguna: user@bookarena.test</p>
+        <p>User: user@bookarena.test</p>
     </div>
 @endsection

@@ -17,7 +17,7 @@ class TransaksiController extends Controller
         ];
 
         $transaksi = Transaksi::query()
-            ->with(['lapangan.venue', 'pengguna'])
+            ->with(['lapangan.venue', 'users'])
             ->when($filters['status'] !== '', fn ($query) => $query->where('status', $filters['status']))
             ->when($filters['sumber'] !== '', fn ($query) => $query->where('sumber', $filters['sumber']))
             ->latest()
@@ -36,7 +36,7 @@ class TransaksiController extends Controller
             'lapangan.venue.kecamatan.kota.provinsi',
             'detail',
             'pembayaran',
-            'pengguna',
+            'users',
             'rating',
         ]);
 

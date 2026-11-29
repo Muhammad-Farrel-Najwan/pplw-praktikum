@@ -191,7 +191,7 @@ class DatabaseSeeder extends Seeder
             'durasi' => 1,
             'harga' => $l7->harga_per_jam,
             'status' => 'batal',
-            'catatan' => 'Dibatalkan pengguna.',
+            'catatan' => 'Dibatalkan user.',
         ]);
 
         // Transaksi offline lunas (cash).

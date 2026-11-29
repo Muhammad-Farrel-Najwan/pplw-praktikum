@@ -14,7 +14,7 @@
             <dl class="mt-4 grid gap-4 sm:grid-cols-2">
                 <div><dt class="text-xs text-ink-400">Customer</dt><dd class="font-semibold text-ink-900">{{ $transaksi->nama_customer }}</dd></div>
                 <div><dt class="text-xs text-ink-400">Kontak</dt><dd class="text-ink-800">{{ $transaksi->kontak_customer ?: '-' }}</dd></div>
-                <div><dt class="text-xs text-ink-400">Akun pengguna</dt><dd class="text-ink-800">{{ $transaksi->pengguna?->nama ?? '-' }}</dd></div>
+                <div><dt class="text-xs text-ink-400">Akun user</dt><dd class="text-ink-800">{{ $transaksi->users?->nama ?? '-' }}</dd></div>
                 <div><dt class="text-xs text-ink-400">Venue / Lapangan</dt><dd class="text-ink-800">{{ $transaksi->lapangan->venue->nama }} / {{ $transaksi->lapangan->nama }}</dd></div>
                 <div><dt class="text-xs text-ink-400">Jadwal</dt><dd class="text-ink-800">{{ $transaksi->tanggal_main->translatedFormat('d M Y') }}<br>{{ $transaksi->jam_mulai }} – {{ $transaksi->jam_selesai }}</dd></div>
                 <div><dt class="text-xs text-ink-400">Durasi</dt><dd class="text-ink-800">{{ $transaksi->durasi_jam }} jam</dd></div>

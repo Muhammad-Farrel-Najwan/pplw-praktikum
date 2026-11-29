@@ -40,13 +40,13 @@ class AutentikasiTest extends TestCase
             'password' => 'password',
         ])->assertRedirect(route('dashboard'));
 
-        $this->assertSame('user', session('pengguna_role'));
-        $this->assertSame(Roles::query()->where('nama', 'user')->value('id'), session('pengguna_role_id'));
+        $this->assertSame('user', session('users_role'));
+        $this->assertSame(Roles::query()->where('nama', 'user')->value('id'), session('users_role_id'));
 
         $this->get(route('dashboard'))->assertOk();
     }
 
-    public function test_pengguna_biasa_tidak_bisa_mengakses_area_owner(): void
+    public function test_user_biasa_tidak_bisa_mengakses_area_owner(): void
     {
         $this->post(route('login.store'), [
             'email' => 'user@bookarena.test',
@@ -64,7 +64,7 @@ class AutentikasiTest extends TestCase
         ]);
 
         $this->post(route('logout'))->assertRedirect(route('home'));
-        $this->assertNull(session('pengguna_id'));
+        $this->assertNull(session('users_id'));
         $this->get(route('transaksi.index'))->assertRedirect(route('login'));
     }
 }

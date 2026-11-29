@@ -26,7 +26,7 @@
             </nav>
 
             <div class="hidden items-center gap-2 md:flex">
-                <a href="{{ route('profil.edit') }}" class="btn-ghost">{{ session('pengguna_nama') }}</a>
+                <a href="{{ route('profil.edit') }}" class="btn-ghost">{{ session('users_nama') }}</a>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="btn-secondary">Keluar</button>

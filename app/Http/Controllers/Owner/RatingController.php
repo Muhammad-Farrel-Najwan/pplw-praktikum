@@ -18,7 +18,7 @@ class RatingController extends Controller
 
         $rating = Rating::query()
             ->whereIn('lapangan_id', $lapanganIds)
-            ->with(['lapangan.venue', 'pengguna', 'transaksi'])
+            ->with(['lapangan.venue', 'users', 'transaksi'])
             ->latest()
             ->paginate(12);
 

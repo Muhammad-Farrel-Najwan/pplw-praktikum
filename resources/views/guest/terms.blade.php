@@ -7,12 +7,12 @@
         <div class="rounded-3xl border border-ink-200 bg-white p-6 shadow-sm sm:p-10">
             <p class="text-sm font-semibold uppercase tracking-wider text-brand-600">BookArena</p>
             <h1 class="mt-2 text-3xl font-black tracking-tight text-ink-900">Syarat & Ketentuan</h1>
-            <p class="mt-2 text-sm text-ink-500">Berlaku untuk seluruh pengguna, pemilik venue, dan transaksi di platform.</p>
+            <p class="mt-2 text-sm text-ink-500">Berlaku untuk seluruh user, pemilik venue, dan transaksi di platform.</p>
 
             <div class="mt-8 space-y-8 text-sm leading-relaxed text-ink-600">
                 <section>
                     <h2 class="text-lg font-bold text-ink-900">1. Ketentuan umum</h2>
-                    <p class="mt-2">Setiap akun memiliki satu peran: Pengguna, Pemilik, atau Admin. Pemilik mengelola venue, lapangan, dan jam operasionalnya sendiri.</p>
+                    <p class="mt-2">Setiap akun memiliki satu role: User, Pemilik, atau Admin. Pemilik mengelola venue, lapangan, dan jam operasionalnya sendiri.</p>
                 </section>
 
                 <section>
@@ -42,7 +42,7 @@
 
                 <section>
                     <h2 class="text-lg font-bold text-ink-900">5. Rating</h2>
-                    <p class="mt-2">Pengguna dapat memberi rating 1–5 pada transaksi yang sudah selesai. Satu transaksi hanya satu rating.</p>
+                    <p class="mt-2">User dapat memberi rating 1–5 pada transaksi yang sudah selesai. Satu transaksi hanya satu rating.</p>
                 </section>
             </div>
         </div>

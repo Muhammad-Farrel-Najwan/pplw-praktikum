@@ -15,9 +15,9 @@ use Illuminate\Validation\ValidationException;
 
 class LayananBooking
 {
-    public function buat(Users $pengguna, array $data): Transaksi
+    public function buat(Users $user, array $data): Transaksi
     {
-        return $this->simpan($pengguna, $data, 'online');
+        return $this->simpan($user, $data, 'online');
     }
 
     public function buatManual(Users $pemilik, array $data): Transaksi
@@ -33,7 +33,7 @@ class LayananBooking
         return $this->simpan($pemilik, $data, 'offline');
     }
 
-    private function simpan(Users $pengguna, array $data, string $sumber): Transaksi
+    private function simpan(Users $user, array $data, string $sumber): Transaksi
     {
         $lapangan = Lapangan::query()->with('venue')->findOrFail($data['lapangan_id']);
         $mulai = Carbon::parse($data['tanggal_main'].' '.$data['jam_mulai']);
@@ -43,16 +43,16 @@ class LayananBooking
         $this->pastikanSlotTersedia($lapangan, $mulai, $selesai);
 
         try {
-            return DB::transaction(function () use ($pengguna, $lapangan, $data, $sumber, $mulai, $selesai, $durasi) {
+            return DB::transaction(function () use ($user, $lapangan, $data, $sumber, $mulai, $selesai, $durasi) {
                 $status = $sumber === 'offline' ? ($data['status'] ?? 'lunas') : 'pending';
                 $total = $lapangan->harga_per_jam * $durasi;
 
                 $transaksi = Transaksi::create([
                     'kode' => 'TRX-'.now()->format('ymd').'-'.strtoupper(Str::random(5)),
-                    'user_id' => $sumber === 'online' ? $pengguna->id : null,
+                    'user_id' => $sumber === 'online' ? $user->id : null,
                     'lapangan_id' => $lapangan->id,
-                    'nama_customer' => $sumber === 'online' ? $pengguna->nama : $data['nama_customer'],
-                    'kontak_customer' => $sumber === 'online' ? $pengguna->no_hp : ($data['kontak_customer'] ?? null),
+                    'nama_customer' => $sumber === 'online' ? $user->nama : $data['nama_customer'],
+                    'kontak_customer' => $sumber === 'online' ? $user->no_hp : ($data['kontak_customer'] ?? null),
                     'sumber' => $sumber,
                     'tanggal_main' => $mulai->toDateString(),
                     'jam_mulai' => $mulai->format('H:i:s'),

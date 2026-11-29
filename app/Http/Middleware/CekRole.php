@@ -10,7 +10,7 @@ class CekRole
 {
     public function handle(Request $request, Closure $next, string $role): Response
     {
-        if ($request->session()->get('pengguna_role') !== $role) {
+        if ($request->session()->get('users_role') !== $role) {
             abort(403, 'Anda tidak berhak mengakses halaman ini.');
         }
 

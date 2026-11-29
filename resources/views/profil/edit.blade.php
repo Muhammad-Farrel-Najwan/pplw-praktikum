@@ -12,17 +12,17 @@
                 @method('PUT')
                 <div>
                     <label class="form-label" for="nama">Nama</label>
-                    <input id="nama" name="nama" type="text" value="{{ old('nama', $pengguna->nama) }}" class="form-input" required>
+                    <input id="nama" name="nama" type="text" value="{{ old('nama', $user->nama) }}" class="form-input" required>
                     @error('nama') <p class="form-error">{{ $message }}</p> @enderror
                 </div>
                 <div>
                     <label class="form-label" for="email">Email</label>
-                    <input id="email" name="email" type="email" value="{{ old('email', $pengguna->email) }}" class="form-input" required>
+                    <input id="email" name="email" type="email" value="{{ old('email', $user->email) }}" class="form-input" required>
                     @error('email') <p class="form-error">{{ $message }}</p> @enderror
                 </div>
                 <div>
                     <label class="form-label" for="no_hp">No. HP</label>
-                    <input id="no_hp" name="no_hp" type="text" value="{{ old('no_hp', $pengguna->no_hp) }}" class="form-input">
+                    <input id="no_hp" name="no_hp" type="text" value="{{ old('no_hp', $user->no_hp) }}" class="form-input">
                     @error('no_hp') <p class="form-error">{{ $message }}</p> @enderror
                 </div>
                 <button type="submit" class="btn-primary">Simpan profil</button>

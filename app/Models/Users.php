@@ -30,7 +30,7 @@ class Users extends Authenticatable
         ];
     }
 
-    public function peran(): BelongsTo
+    public function roles(): BelongsTo
     {
         return $this->belongsTo(Roles::class, 'role_id');
     }
@@ -50,14 +50,14 @@ class Users extends Authenticatable
         return $this->hasMany(Rating::class, 'user_id');
     }
 
-    public function namaPeran(): string
+    public function namaRole(): string
     {
-        return $this->peran?->nama ?? 'user';
+        return $this->roles?->nama ?? 'user';
     }
 
     public function routeDashboard(): string
     {
-        return match ($this->namaPeran()) {
+        return match ($this->namaRole()) {
             'admin' => route('admin.dashboard'),
             'pemilik' => route('owner.dashboard'),
             default => route('dashboard'),

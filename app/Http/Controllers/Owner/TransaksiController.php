@@ -80,7 +80,7 @@ class TransaksiController extends Controller
             'lapangan.venue.kecamatan.kota.provinsi',
             'detail',
             'pembayaran',
-            'pengguna',
+            'users',
             'rating',
         ]);
 

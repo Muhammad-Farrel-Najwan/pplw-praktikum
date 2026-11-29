@@ -14,14 +14,14 @@ class DashboardController extends Controller
     public function index(): View
     {
         $statistik = [
-            'pengguna' => Users::query()->count(),
+            'users' => Users::query()->count(),
             'venue' => Venue::query()->count(),
             'transaksi' => Transaksi::query()->count(),
             'pendapatan' => Pembayaran::query()->sum('jumlah'),
         ];
 
         $transaksiTerbaru = Transaksi::query()
-            ->with(['lapangan.venue', 'pengguna'])
+            ->with(['lapangan.venue', 'users'])
             ->latest()
             ->take(8)
             ->get();

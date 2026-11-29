@@ -13,7 +13,7 @@ class Roles extends Model
         'nama',
     ];
 
-    public function pengguna(): HasMany
+    public function users(): HasMany
     {
         return $this->hasMany(Users::class, 'role_id');
     }
