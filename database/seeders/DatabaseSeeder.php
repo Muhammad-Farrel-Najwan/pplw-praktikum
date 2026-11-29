@@ -27,12 +27,12 @@ class DatabaseSeeder extends Seeder
         $rolePemilik = Roles::create(['nama' => 'pemilik']);
         $roleUser = Roles::create(['nama' => 'user']);
 
-        $admin = $this->buatUser($roleAdmin->id, 'Administrator', 'admin@bookarena.test');
-        $pemilik = $this->buatUser($rolePemilik->id, 'Budi Pemilik', 'owner@bookarena.test', '081200000001');
-        $pemilik2 = $this->buatUser($rolePemilik->id, 'Sari Pemilik', 'owner2@bookarena.test', '081200000002');
-        $user = $this->buatUser($roleUser->id, 'Andi Customer', 'user@bookarena.test', '081300000001');
-        $user2 = $this->buatUser($roleUser->id, 'Dewi Customer', 'user2@bookarena.test', '081300000002');
-        $user3 = $this->buatUser($roleUser->id, 'Rizky Customer', 'user3@bookarena.test', '081300000003');
+        $admin = $this->buatUser($roleAdmin->id, 'Administrator', 'admin@locarena.test');
+        $pemilik = $this->buatUser($rolePemilik->id, 'Budi Pemilik', 'owner@locarena.test', '081200000001');
+        $pemilik2 = $this->buatUser($rolePemilik->id, 'Sari Pemilik', 'owner2@locarena.test', '081200000002');
+        $user = $this->buatUser($roleUser->id, 'Andi Customer', 'user@locarena.test', '081300000001');
+        $user2 = $this->buatUser($roleUser->id, 'Dewi Customer', 'user2@locarena.test', '081300000002');
+        $user3 = $this->buatUser($roleUser->id, 'Rizky Customer', 'user3@locarena.test', '081300000003');
 
         $jabar = Provinsi::create(['nama' => 'Jawa Barat']);
         $jakarta = Provinsi::create(['nama' => 'DKI Jakarta']);

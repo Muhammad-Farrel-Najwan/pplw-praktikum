@@ -4,17 +4,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'BookArena')</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('logo.svg') }}">
+    <title>@yield('title', 'LocArena')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="grid min-h-screen place-items-center bg-gradient-to-br from-ink-950 via-ink-900 to-brand-950 p-4">
     <div class="w-full max-w-md">
         <div class="mb-6 text-center">
             <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">
-                <span class="grid h-11 w-11 place-items-center rounded-2xl bg-brand-500 text-white shadow-lg shadow-brand-500/30">
-                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M5 7l14 10M19 7L5 17"/></svg>
-                </span>
-                <span class="text-2xl font-bold tracking-tight text-white">Book<span class="text-brand-400">Arena</span></span>
+                <img src="{{ asset('logo.svg') }}" alt="LocArena" class="h-12 w-auto">
+                <span class="text-2xl font-bold tracking-tight text-white">Loc<span class="text-brand-400">Arena</span></span>
             </a>
             <p class="mt-2 text-sm text-ink-300">@yield('subtitle', 'Masuk atau daftar untuk mulai booking lapangan.')</p>
         </div>
@@ -31,7 +30,7 @@
         </div>
 
         <p class="mt-6 text-center text-xs text-ink-400">
-            &copy; {{ date('Y') }} BookArena. <a href="{{ route('terms') }}" class="underline hover:text-white">Syarat & Ketentuan</a>
+            &copy; {{ date('Y') }} LocArena. <a href="{{ route('terms') }}" class="underline hover:text-white">Syarat & Ketentuan</a>
         </p>
     </div>
 </body>

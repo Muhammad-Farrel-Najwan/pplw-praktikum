@@ -1,6 +1,6 @@
 @extends('layouts.public-guest')
 
-@section('title', $venue->nama.' — BookArena')
+@section('title', $venue->nama.' — LocArena')
 
 @section('content')
     @php

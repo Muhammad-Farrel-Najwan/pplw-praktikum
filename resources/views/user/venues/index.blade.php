@@ -1,6 +1,6 @@
 @extends('layouts.public-user')
 
-@section('title', 'Cari Lapangan — BookArena')
+@section('title', 'Cari Lapangan — LocArena')
 
 @section('content')
     <div class="border-b border-ink-200 bg-white">

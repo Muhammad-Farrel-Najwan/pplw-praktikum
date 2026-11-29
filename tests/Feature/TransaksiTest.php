@@ -21,7 +21,7 @@ class TransaksiTest extends TestCase
 
         $this->seed(DatabaseSeeder::class);
         $this->post(route('login.store'), [
-            'email' => 'user@bookarena.test',
+            'email' => 'user@locarena.test',
             'password' => 'password',
         ]);
     }
@@ -112,7 +112,7 @@ class TransaksiTest extends TestCase
 
     public function test_user_tidak_bisa_melihat_transaksi_orang_lain(): void
     {
-        $userLain = Users::query()->where('email', 'user2@bookarena.test')->firstOrFail();
+        $userLain = Users::query()->where('email', 'user2@locarena.test')->firstOrFail();
         $transaksi = Transaksi::query()->where('user_id', $userLain->id)->firstOrFail();
 
         $this->get(route('transaksi.show', $transaksi))->assertForbidden();

@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') — BookArena</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('logo.svg') }}">
+    <title>@yield('title', 'Dashboard') — LocArena</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-ink-100">
@@ -16,10 +17,8 @@
         <aside id="dashboard-sidebar" class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full bg-ink-950 px-4 py-5 transition-transform duration-200 lg:static lg:translate-x-0">
             <div class="flex items-center justify-between">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 px-2">
-                    <span class="grid h-9 w-9 place-items-center rounded-xl bg-brand-500 text-white">
-                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M5 7l14 10M19 7L5 17"/></svg>
-                    </span>
-                    <span class="text-lg font-bold text-white">Book<span class="text-brand-400">Arena</span></span>
+                    <img src="{{ asset('logo.svg') }}" alt="LocArena" class="h-9 w-auto">
+                    <span class="text-lg font-bold text-white">Loc<span class="text-brand-400">Arena</span></span>
                 </a>
                 <button type="button" class="rounded-lg p-2 text-ink-300 hover:bg-white/10 lg:hidden" data-sidebar-close aria-label="Tutup menu">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>

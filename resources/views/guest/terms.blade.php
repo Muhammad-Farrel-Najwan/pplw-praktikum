@@ -1,11 +1,11 @@
 @extends('layouts.public-guest')
 
-@section('title', 'Syarat & Ketentuan — BookArena')
+@section('title', 'Syarat & Ketentuan — LocArena')
 
 @section('content')
     <div class="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
         <div class="rounded-3xl border border-ink-200 bg-white p-6 shadow-sm sm:p-10">
-            <p class="text-sm font-semibold uppercase tracking-wider text-brand-600">BookArena</p>
+            <p class="text-sm font-semibold uppercase tracking-wider text-brand-600">LocArena</p>
             <h1 class="mt-2 text-3xl font-black tracking-tight text-ink-900">Syarat & Ketentuan</h1>
             <p class="mt-2 text-sm text-ink-500">Berlaku untuk seluruh user, pemilik venue, dan transaksi di platform.</p>
 

@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'BookArena — Booking Lapangan Olahraga')</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('logo.svg') }}">
+    <title>@yield('title', 'LocArena — Booking Lapangan Olahraga')</title>
     <meta name="description" content="@yield('meta_description', 'Cari dan pesan lapangan olahraga favoritmu.')">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -12,10 +13,8 @@
     <header class="sticky top-0 z-40 border-b border-ink-200/70 bg-white/85 backdrop-blur-lg">
         <div class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
             <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-                <span class="grid h-9 w-9 place-items-center rounded-xl bg-brand-600 text-white shadow-sm">
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M5 7l14 10M19 7L5 17"/></svg>
-                </span>
-                <span class="text-lg font-bold tracking-tight text-ink-900">Book<span class="text-brand-600">Arena</span></span>
+                <img src="{{ asset('logo.svg') }}" alt="LocArena" class="h-9 w-auto">
+                <span class="text-lg font-bold tracking-tight text-ink-900">Loc<span class="text-brand-600">Arena</span></span>
             </a>
 
             <nav class="hidden items-center gap-1 md:flex">
@@ -64,10 +63,8 @@
         <div class="mx-auto grid w-full max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3 lg:px-8">
             <div>
                 <div class="flex items-center gap-2.5">
-                    <span class="grid h-9 w-9 place-items-center rounded-xl bg-brand-600 text-white">
-                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M5 7l14 10M19 7L5 17"/></svg>
-                    </span>
-                    <span class="text-lg font-bold text-ink-900">Book<span class="text-brand-600">Arena</span></span>
+                    <img src="{{ asset('logo.svg') }}" alt="LocArena" class="h-8 w-auto">
+                    <span class="text-lg font-bold text-ink-900">Loc<span class="text-brand-600">Arena</span></span>
                 </div>
                 <p class="mt-3 max-w-xs text-sm text-ink-500">Platform booking lapangan olahraga yang mudah dan transparan.</p>
             </div>
@@ -81,13 +78,13 @@
             <div class="text-sm">
                 <p class="font-semibold text-ink-900">Bantuan</p>
                 <div class="mt-3 flex flex-col gap-2 text-ink-500">
-                    <span>Email: halo@bookarena.test</span>
+                    <span>Email: halo@locarena.test</span>
                     <span>Jam operasional: 08.00–22.00 WIB</span>
                 </div>
             </div>
         </div>
         <div class="border-t border-ink-100 py-4 text-center text-xs text-ink-400">
-            &copy; {{ date('Y') }} BookArena. Seluruh hak cipta dilindungi.
+            &copy; {{ date('Y') }} LocArena. Seluruh hak cipta dilindungi.
         </div>
     </footer>
     @stack('scripts')

@@ -36,7 +36,7 @@ class AutentikasiTest extends TestCase
     public function test_login_menyimpan_session_dan_mengizinkan_akses_dashboard(): void
     {
         $this->post(route('login.store'), [
-            'email' => 'user@bookarena.test',
+            'email' => 'user@locarena.test',
             'password' => 'password',
         ])->assertRedirect(route('dashboard'));
 
@@ -49,7 +49,7 @@ class AutentikasiTest extends TestCase
     public function test_user_biasa_tidak_bisa_mengakses_area_owner(): void
     {
         $this->post(route('login.store'), [
-            'email' => 'user@bookarena.test',
+            'email' => 'user@locarena.test',
             'password' => 'password',
         ]);
 
@@ -59,7 +59,7 @@ class AutentikasiTest extends TestCase
     public function test_logout_menghapus_session(): void
     {
         $this->post(route('login.store'), [
-            'email' => 'user@bookarena.test',
+            'email' => 'user@locarena.test',
             'password' => 'password',
         ]);
 

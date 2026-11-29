@@ -42,7 +42,7 @@ class HalamanTest extends TestCase
 
     public function test_halaman_publik_user_menggunakan_view_user(): void
     {
-        $this->masuk('user@bookarena.test');
+        $this->masuk('user@locarena.test');
         $venue = Venue::query()->where('status', 'aktif')->firstOrFail();
 
         $this->get(route('home'))->assertViewIs('user.home');
@@ -53,20 +53,20 @@ class HalamanTest extends TestCase
 
     public function test_admin_dan_pemilik_dialihkan_dari_halaman_publik(): void
     {
-        $this->masuk('admin@bookarena.test');
+        $this->masuk('admin@locarena.test');
         $this->get(route('home'))->assertRedirect(route('admin.dashboard'));
         $this->get(route('venue.index'))->assertRedirect(route('admin.dashboard'));
         $this->post(route('logout'));
 
-        $this->masuk('owner@bookarena.test');
+        $this->masuk('owner@locarena.test');
         $this->get(route('home'))->assertRedirect(route('owner.dashboard'));
         $this->get(route('venue.index'))->assertRedirect(route('owner.dashboard'));
     }
 
     public function test_halaman_user_bisa_diakses(): void
     {
-        $this->masuk('user@bookarena.test');
-        $transaksi = Transaksi::query()->where('user_id', Users::query()->where('email', 'user@bookarena.test')->value('id'))->firstOrFail();
+        $this->masuk('user@locarena.test');
+        $transaksi = Transaksi::query()->where('user_id', Users::query()->where('email', 'user@locarena.test')->value('id'))->firstOrFail();
 
         foreach (['/dashboard', '/transaksi', '/transaksi/'.$transaksi->id, '/profil'] as $url) {
             $this->get($url)->assertOk();
@@ -75,7 +75,7 @@ class HalamanTest extends TestCase
 
     public function test_halaman_owner_bisa_diakses(): void
     {
-        $this->masuk('owner@bookarena.test');
+        $this->masuk('owner@locarena.test');
         $venue = Venue::query()->where('nama', 'Arena Sport Bandung')->firstOrFail();
         $lapangan = Lapangan::query()->where('venue_id', $venue->id)->firstOrFail();
         $transaksi = Transaksi::query()->where('lapangan_id', $lapangan->id)->firstOrFail();
@@ -100,7 +100,7 @@ class HalamanTest extends TestCase
 
     public function test_halaman_admin_bisa_diakses(): void
     {
-        $this->masuk('admin@bookarena.test');
+        $this->masuk('admin@locarena.test');
         $venue = Venue::query()->firstOrFail();
         $transaksi = Transaksi::query()->firstOrFail();
 
@@ -122,7 +122,7 @@ class HalamanTest extends TestCase
 
     public function test_halaman_detail_venue_admin_menampilkan_daftar_lapangan(): void
     {
-        $this->masuk('admin@bookarena.test');
+        $this->masuk('admin@locarena.test');
         $venue = Venue::query()->where('nama', 'Arena Sport Bandung')->firstOrFail();
         $lapangan = Lapangan::query()->where('venue_id', $venue->id)->firstOrFail();
 
@@ -134,7 +134,7 @@ class HalamanTest extends TestCase
 
     public function test_halaman_admin_menampilkan_waktu_transaksi(): void
     {
-        $this->masuk('admin@bookarena.test');
+        $this->masuk('admin@locarena.test');
         $transaksi = Transaksi::query()->firstOrFail();
         $waktu = $transaksi->created_at->translatedFormat('d M Y H:i');
 
@@ -144,7 +144,7 @@ class HalamanTest extends TestCase
 
     public function test_halaman_pembayaran_hanya_untuk_transaksi_pending(): void
     {
-        $this->masuk('user@bookarena.test');
+        $this->masuk('user@locarena.test');
         $transaksi = Transaksi::query()->where('status', 'pending')->whereNotNull('kedaluwarsa_pada')->firstOrFail();
 
         $this->get(route('pembayaran.create', $transaksi))->assertOk();

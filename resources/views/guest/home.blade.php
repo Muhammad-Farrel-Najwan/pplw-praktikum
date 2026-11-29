@@ -1,16 +1,12 @@
 @extends('layouts.public-guest')
 
-@section('title', 'BookArena — Booking Lapangan Olahraga')
+@section('title', 'LocArena — Booking Lapangan Olahraga')
 
 @section('content')
     <section class="relative overflow-hidden bg-ink-950">
         <div class="absolute inset-0 opacity-30" style="background-image: radial-gradient(circle at 15% 20%, #10b981 0, transparent 35%), radial-gradient(circle at 85% 10%, #0ea5e9 0, transparent 30%);"></div>
         <div class="relative mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
             <div class="max-w-3xl">
-                <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-brand-200">
-                    <span class="h-1.5 w-1.5 rounded-full bg-brand-400"></span>
-                    Cek jadwal real-time · Bayar penuh tanpa ribet
-                </span>
                 <h1 class="mt-5 text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
                     Main tanpa drama.<br>
                     <span class="text-brand-400">Booking lapangan</span> jadi gampang.

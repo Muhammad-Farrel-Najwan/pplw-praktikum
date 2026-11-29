@@ -24,7 +24,7 @@ class FotoTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         $this->post(route('login.store'), [
-            'email' => 'owner@bookarena.test',
+            'email' => 'owner@locarena.test',
             'password' => 'password',
         ]);
     }

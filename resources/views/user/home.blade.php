@@ -1,6 +1,6 @@
 @extends('layouts.public-user')
 
-@section('title', 'BookArena — Booking Lapangan Olahraga')
+@section('title', 'LocArena — Booking Lapangan Olahraga')
 
 @section('content')
     <section class="relative overflow-hidden bg-ink-950">

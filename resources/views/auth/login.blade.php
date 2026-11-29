@@ -34,8 +34,8 @@
 
     <div class="mt-6 rounded-xl bg-ink-50 p-3 text-xs text-ink-500">
         <p class="font-semibold text-ink-700">Akun contoh (password: password)</p>
-        <p class="mt-1">Admin: admin@bookarena.test</p>
-        <p>Pemilik: owner@bookarena.test</p>
-        <p>User: user@bookarena.test</p>
+        <p class="mt-1">Admin: admin@locarena.test</p>
+        <p>Pemilik: owner@locarena.test</p>
+        <p>User: user@locarena.test</p>
     </div>
 @endsection
