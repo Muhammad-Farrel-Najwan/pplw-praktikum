@@ -10,8 +10,15 @@ class DashboardController extends Controller
 {
     public function index(): View|RedirectResponse
     {
+
         $user = auth()->user();
 
+        // User biasa langsung diarahkan ke halaman profil baru
+        if ($user->namaRole() === 'user') {
+            return redirect()->route('profil.edit');
+        }
+
+        // Jika suatu saat admin/pemilik nyasar ke /dashboard, arahkan ke dashboard masing-masing
         if ($user->namaRole() === 'admin') {
             return redirect()->route('admin.dashboard');
         }

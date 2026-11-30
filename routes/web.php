@@ -52,6 +52,7 @@ Route::middleware('cek.login')->group(function (): void {
 
     Route::get('/profil', [ProfilController::class, 'edit'])->name('profil.edit');
     Route::put('/profil', [ProfilController::class, 'update'])->name('profil.update');
+    Route::get('/profil/password', [ProfilController::class, 'editPassword'])->name('profil.password.edit');
     Route::put('/profil/password', [ProfilController::class, 'updatePassword'])->name('profil.password');
 });
 

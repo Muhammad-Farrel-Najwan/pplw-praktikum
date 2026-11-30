@@ -1,55 +1,46 @@
-@extends('layouts.dashboard')
+@extends('layouts.app')
 
-@section('heading', 'Profil')
-@section('title', 'Profil')
+@section('title', 'Profil Saya')
 
 @section('content')
-    <div class="mx-auto max-w-3xl space-y-5">
+    <x-profile-layout>
         <div class="card card-body">
-            <h2 class="text-base font-bold text-ink-900">Data pribadi</h2>
-            <form method="POST" action="{{ route('profil.update') }}" class="mt-4 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink-100 pb-4">
+                <div>
+                    <h1 class="text-lg font-bold text-ink-900">Data Pribadi</h1>
+                    <p class="text-xs text-ink-500">Kelola informasi akun untuk keperluan pemesanan lapangan.</p>
+                </div>
+                <a href="{{ route('profil.password.edit') }}" class="btn-ghost border border-ink-200 text-xs">
+                    Ubah Password
+                </a>
+            </div>
+
+            <form method="POST" action="{{ route('profil.update') }}" class="mt-5 space-y-4">
                 @csrf
                 @method('PUT')
+
                 <div>
-                    <label class="form-label" for="nama">Nama</label>
+                    <label class="form-label" for="nama">Nama Lengkap</label>
                     <input id="nama" name="nama" type="text" value="{{ old('nama', $user->nama) }}" class="form-input" required>
                     @error('nama') <p class="form-error">{{ $message }}</p> @enderror
                 </div>
+
                 <div>
                     <label class="form-label" for="email">Email</label>
                     <input id="email" name="email" type="email" value="{{ old('email', $user->email) }}" class="form-input" required>
                     @error('email') <p class="form-error">{{ $message }}</p> @enderror
                 </div>
+
                 <div>
-                    <label class="form-label" for="no_hp">No. HP</label>
+                    <label class="form-label" for="no_hp">No. HP / WhatsApp</label>
                     <input id="no_hp" name="no_hp" type="text" value="{{ old('no_hp', $user->no_hp) }}" class="form-input">
                     @error('no_hp') <p class="form-error">{{ $message }}</p> @enderror
                 </div>
-                <button type="submit" class="btn-primary">Simpan profil</button>
-            </form>
-        </div>
 
-        <div class="card card-body">
-            <h2 class="text-base font-bold text-ink-900">Ubah password</h2>
-            <form method="POST" action="{{ route('profil.password') }}" class="mt-4 space-y-4">
-                @csrf
-                @method('PUT')
-                <div>
-                    <label class="form-label" for="password_lama">Password lama</label>
-                    <input id="password_lama" name="password_lama" type="password" class="form-input" required>
-                    @error('password_lama') <p class="form-error">{{ $message }}</p> @enderror
+                <div class="pt-2">
+                    <button type="submit" class="btn-primary">Simpan Perubahan</button>
                 </div>
-                <div>
-                    <label class="form-label" for="password">Password baru</label>
-                    <input id="password" name="password" type="password" class="form-input" required>
-                    @error('password') <p class="form-error">{{ $message }}</p> @enderror
-                </div>
-                <div>
-                    <label class="form-label" for="password_confirmation">Konfirmasi password baru</label>
-                    <input id="password_confirmation" name="password_confirmation" type="password" class="form-input" required>
-                </div>
-                <button type="submit" class="btn-primary">Ubah password</button>
             </form>
         </div>
-    </div>
+    </x-profile-layout>
 @endsection
