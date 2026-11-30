@@ -20,7 +20,7 @@
                 <label for="password" class="form-label">Password</label>
                 <a href="{{ route('password.request') }}" class="text-xs font-semibold text-brand-600 hover:text-brand-700">Lupa password?</a>
             </div>
-            <input id="password" name="password" type="password" required autocomplete="current-password" class="form-input" placeholder="••••••••">
+            <x-password-input required />
             @error('password') <p class="form-error">{{ $message }}</p> @enderror
         </div>
 

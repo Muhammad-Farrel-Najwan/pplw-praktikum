@@ -82,3 +82,30 @@ document.addEventListener('DOMContentLoaded', () => {
         filterCities();
     }
 });
+
+
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
+
+const lenis = new Lenis({
+    autoRaf: true,
+    duration: 1.1,
+});
+
+document.addEventListener('click', (e) => {
+    const toggleBtn = e.target.closest('[data-password-toggle]');
+    if (!toggleBtn) return;
+
+    const wrapper = toggleBtn.closest('[data-password-wrapper]');
+    const input = wrapper?.querySelector('input');
+    const eyeShow = toggleBtn.querySelector('[data-eye-show]');
+    const eyeHide = toggleBtn.querySelector('[data-eye-hide]');
+
+    if (!input) return;
+
+    const isHidden = input.type === 'password';
+    input.type = isHidden ? 'text' : 'password';
+
+    eyeShow?.classList.toggle('hidden', isHidden);
+    eyeHide?.classList.toggle('hidden', !isHidden);
+});

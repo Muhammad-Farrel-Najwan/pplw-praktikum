@@ -1,4 +1,4 @@
-@extends('layouts.public-guest')
+@extends('layouts.public')
 
 @section('title', 'Cari Lapangan — LocArena')
 

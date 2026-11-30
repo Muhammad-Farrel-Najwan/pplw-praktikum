@@ -1,4 +1,4 @@
-@extends('layouts.public-guest')
+@extends('layouts.public')
 
 @section('title', $venue->nama.' — LocArena')
 
@@ -15,9 +15,9 @@
                 @php($fotoUtama = $venue->fotoUtama())
                 <div class="overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-sm">
                     @if ($fotoUtama)
-                        <img src="{{ $fotoUtama->url() }}" alt="{{ $venue->nama }}" class="aspect-[16/9] w-full object-cover">
+                        <img src="{{ $fotoUtama->url() }}" alt="{{ $venue->nama }}" class="aspect-video w-full object-cover">
                     @else
-                        <div class="grid aspect-[16/9] place-items-center bg-gradient-to-br from-brand-600 to-ink-900 text-3xl font-bold text-white">{{ $venue->nama }}</div>
+                        <div class="grid aspect-video place-items-center bg-linear-to-br from-brand-600 to-ink-900 text-3xl font-bold text-white">{{ $venue->nama }}</div>
                     @endif
                 </div>
 

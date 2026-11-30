@@ -5,8 +5,8 @@
 @source '../views/**/*.blade.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-title: "Bricolage Grotesque", sans-serif;
 
     --color-brand-50: #ecfdf5;
     --color-brand-100: #d1fae5;
@@ -43,25 +43,41 @@
     }
 }
 
+/* @layer components {
+
+    .btn-secondary {
+        @apply bg-white px-6 py-2 rounded-ios shadow-inner-primary glow-gradient-secondary text-t1 font-medium justify-center items-center text-center;
+    }
+
+    .btn-warning {
+        @apply bg-linear-to-br from-red-700 to-red-300 px-6 py-2 rounded-ios shadow-inner-primary glow-gradient-primary text-white font-bold justify-center items-center text-center;
+    }
+} */
+
 @utility btn {
     @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
 }
 
 @layer components {
     .btn-primary {
-        @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700;
+        @apply btn bg-linear-to-b from-brand-600 to-brand-700 hover:from-brand-600 hover:to-brand-800 px-6 inset-shadow-xs inset-shadow-brand-100 text-white font-bold justify-center items-center text-center;
     }
 
     .btn-secondary {
-        @apply btn border border-ink-200 bg-white text-ink-700 hover:bg-ink-100;
+        @apply btn border border-ink-200 bg-white text-ink-700 hover:bg-ink-100 px-6;
     }
+
+    .btn-v3 {
+        @apply btn border border-white/20 text-white hover:bg-white/10;
+    }
+
 
     .btn-danger {
         @apply btn bg-rose-600 text-white hover:bg-rose-700;
     }
 
     .btn-ghost {
-        @apply btn text-ink-600 hover:bg-ink-100;
+        @apply btn text-ink-600 hover:bg-ink-100 px-6;
     }
 
     .form-label {

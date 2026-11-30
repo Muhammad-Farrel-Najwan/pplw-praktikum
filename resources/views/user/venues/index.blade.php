@@ -1,4 +1,4 @@
-@extends('layouts.public-user')
+@extends('layouts.app')
 
 @section('title', 'Cari Lapangan — LocArena')
 
