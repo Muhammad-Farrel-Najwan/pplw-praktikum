@@ -44,7 +44,7 @@
                     </div>
                     <div>
                         <label class="form-label" for="jam_mulai">Jam mulai</label>
-                        <input id="jam_mulai" name="jam_mulai" type="time" value="{{ old('jam_mulai') }}" class="form-input" step="3600" required>
+                        <input id="jam_mulai" name="jam_mulai" type="time" value="{{ old('jam_mulai') }}" class="form-input" required>
                         @error('jam_mulai') <p class="form-error">{{ $message }}</p> @enderror
                     </div>
                     <div>
