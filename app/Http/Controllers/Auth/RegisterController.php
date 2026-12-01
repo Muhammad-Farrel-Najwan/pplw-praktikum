@@ -13,11 +13,9 @@ class RegisterController extends Controller
 {
     public function create(): View
     {
-        return view('auth.register', [
-            'roles' => Roles::query()->whereIn('nama', ['user', 'pemilik'])->orderBy('nama')->get(),
-        ]);
+        return view('auth.register');
     }
-
+ 
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([

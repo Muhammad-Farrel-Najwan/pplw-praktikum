@@ -20,6 +20,7 @@ class VenueController extends Controller
         ]);
 
         $semuaRating = $venue->lapangan->flatMap(fn ($lapangan) => $lapangan->rating);
+        // dd($semuaRating->toArray());
 
         $data = [
             'venue' => $venue,
