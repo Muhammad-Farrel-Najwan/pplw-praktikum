@@ -25,7 +25,7 @@ class HalamanTest extends TestCase
     {
         $venue = Venue::query()->where('status', 'aktif')->firstOrFail();
 
-        foreach (['/', '/venue', '/venue/'.$venue->id, '/venue/'.$venue->id.'/ketersediaan', '/syarat', '/login', '/register', '/lupa-password'] as $url) {
+        foreach (['/', '/venue', '/venue/'.$venue->id, '/venue/'.$venue->id.'/ketersediaan', '/venue/'.$venue->id.'/rating', '/syarat', '/login', '/register', '/lupa-password'] as $url) {
             $this->get($url)->assertOk();
         }
     }
@@ -68,7 +68,7 @@ class HalamanTest extends TestCase
         $this->masuk('user@locarena.test');
         $transaksi = Transaksi::query()->where('user_id', Users::query()->where('email', 'user@locarena.test')->value('id'))->firstOrFail();
 
-        foreach (['/dashboard', '/transaksi', '/transaksi/'.$transaksi->id, '/profil'] as $url) {
+        foreach (['/dashboard', '/transaksi', '/transaksi/'.$transaksi->id, '/profil', '/venue/'.$transaksi->lapangan->venue_id.'/rating'] as $url) {
             $this->get($url)->assertOk();
         }
     }

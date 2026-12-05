@@ -7,6 +7,7 @@ use App\Models\Lapangan;
 use App\Models\Transaksi;
 use App\Models\Venue;
 use App\Services\LayananBooking;
+use App\Services\LayananPembayaran;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -85,6 +86,17 @@ class TransaksiController extends Controller
         ]);
 
         return view('owner.transaksi.show', ['transaksi' => $transaksi]);
+    }
+
+    public function lunas(Transaksi $transaksi, LayananPembayaran $layananPembayaran): RedirectResponse
+    {
+        abort_unless($transaksi->lapangan->venue->owner_id === auth()->id(), 403);
+        abort_unless($transaksi->sumber === 'offline', 403);
+        abort_unless($transaksi->status === 'pending', 403);
+
+        $layananPembayaran->bayar($transaksi, 'tunai');
+
+        return back()->with('status', 'Transaksi berhasil ditandai lunas.');
     }
 
     public function batal(Transaksi $transaksi): RedirectResponse

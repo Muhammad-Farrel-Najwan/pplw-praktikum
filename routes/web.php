@@ -24,6 +24,8 @@ Route::middleware('isLogin')->group(function (): void {
     Route::get('/syarat', [TermsController::class, 'index'])->name('terms');
 });
 
+Route::get('/venue/{venue}/rating', [VenueController::class, 'rating'])->name('venue.rating');
+
 Route::get('/login', [LoginController::class, 'create'])->name('login');
 Route::post('/login', [LoginController::class, 'store'])->name('login.store');
 Route::get('/register', [RegisterController::class, 'create'])->name('register');
@@ -74,6 +76,7 @@ Route::middleware(['cek.login', 'cek.role:pemilik'])->prefix('owner')->name('own
     Route::get('/transaksi/create', [Owner\TransaksiController::class, 'create'])->name('transaksi.create');
     Route::post('/transaksi', [Owner\TransaksiController::class, 'store'])->name('transaksi.store');
     Route::get('/transaksi/{transaksi}', [Owner\TransaksiController::class, 'show'])->name('transaksi.show');
+    Route::post('/transaksi/{transaksi}/lunas', [Owner\TransaksiController::class, 'lunas'])->name('transaksi.lunas');
     Route::post('/transaksi/{transaksi}/batal', [Owner\TransaksiController::class, 'batal'])->name('transaksi.batal');
 
     Route::get('/rating', [Owner\RatingController::class, 'index'])->name('rating.index');

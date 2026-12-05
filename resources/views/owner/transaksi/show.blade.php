@@ -46,6 +46,12 @@
             <div class="card card-body">
                 <h2 class="text-base font-bold text-ink-900">Status</h2>
                 <div class="mt-3"><x-status-badge :status="$transaksi->status" /></div>
+                @if ($transaksi->status === 'pending' && $transaksi->sumber === 'offline')
+                    <form method="POST" action="{{ route('owner.transaksi.lunas', $transaksi) }}" class="mt-4" data-confirm="Tandai transaksi ini sebagai lunas?">
+                        @csrf
+                        <button type="submit" class="btn-primary w-full">Tandai Lunas (Tunai)</button>
+                    </form>
+                @endif
                 @if (in_array($transaksi->status, ['pending', 'lunas'], true))
                     <form method="POST" action="{{ route('owner.transaksi.batal', $transaksi) }}" class="mt-4" data-confirm="Batalkan transaksi ini?">
                         @csrf

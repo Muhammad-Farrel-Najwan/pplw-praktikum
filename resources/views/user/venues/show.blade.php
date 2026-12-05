@@ -44,6 +44,7 @@
                             @if ($jumlahRating > 0)
                                 <p class="mt-1 text-xs font-semibold text-amber-600">★ {{ $ratingRata }} ({{ $jumlahRating }} rating)</p>
                             @endif
+                            <a href="{{ route('venue.rating', $venue) }}" class="btn-secondary mt-3 w-full">Lihat semua rating</a>
                         </div>
                     </div>
                     @if ($venue->deskripsi)
