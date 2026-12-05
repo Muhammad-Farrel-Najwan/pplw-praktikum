@@ -21,7 +21,7 @@
         </div>
         <p class="mt-1 line-clamp-1 text-sm text-ink-500">{{ $venue->alamat }}</p>
         <div class="mt-3 flex flex-wrap gap-1.5">
-            @foreach ($venue->lapangan->pluck('jenis')->filter()->unique('id')->take(3) as $jenis)
+            @foreach ($venue->lapangan->pluck('jenis')->filter()->take(3) as $jenis)
                 <span class="badge bg-ink-100 text-ink-600">{{ $jenis->nama }}</span>
             @endforeach
         </div>

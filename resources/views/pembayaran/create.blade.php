@@ -10,9 +10,9 @@
         </x-page-header>
 
         @if ($transaksi->kedaluwarsa_pada)
-            <x-alert type="warning" class="mb-5">
+            <x-alert-pembayaran type="warning" class="mb-5">
                 Selesaikan pembayaran sebelum <strong>{{ $transaksi->kedaluwarsa_pada->translatedFormat('d M Y H:i') }}</strong>.
-            </x-alert>
+            </x-alert-pembayaran>
         @endif
 
         <div class="grid gap-5 md:grid-cols-5">
