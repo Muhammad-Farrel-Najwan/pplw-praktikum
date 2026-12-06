@@ -71,4 +71,5 @@ EXPOSE 8080
 USER www-data
 
 # Run migrations and the demo seeder (idempotent) before serving.
-CMD ["sh", "-c", "set -e; php artisan migrate --force; php artisan db:seed --force; php artisan optimize; exec php artisan serve --host=0.0.0.0 --port=${PORT:-8080}"]
+# Set RESET_DB=true for ONE deploy to wipe all tables and re-seed (destructive); remove it afterwards.
+CMD ["sh", "-c", "set -e; if [ \"$RESET_DB\" = \"true\" ]; then php artisan migrate:fresh --seed --force; else php artisan migrate --force; php artisan db:seed --force; fi; php artisan optimize; exec php artisan serve --host=0.0.0.0 --port=${PORT:-8080}"]
