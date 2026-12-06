@@ -16,12 +16,24 @@ use App\Models\Transaksi;
 use App\Models\Users;
 use App\Models\Venue;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
+    {
+        if (Roles::query()->exists()) {
+            $this->command?->info('Seeder dilewati: data demo sudah ada.');
+
+            return;
+        }
+
+        DB::transaction(fn () => $this->seedDemoData());
+    }
+
+    private function seedDemoData(): void
     {
         $roleAdmin = Roles::create(['nama' => 'admin']);
         $rolePemilik = Roles::create(['nama' => 'pemilik']);
