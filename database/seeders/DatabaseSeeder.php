@@ -2,17 +2,13 @@
 
 namespace Database\Seeders;
 
-use App\Models\DetailTransaksi;
 use App\Models\FotoVenue;
 use App\Models\JadwalOperasional;
 use App\Models\JenisLapangan;
 use App\Models\Kecamatan;
 use App\Models\Kota;
-use App\Models\Pembayaran;
 use App\Models\Provinsi;
-use App\Models\Rating;
 use App\Models\Roles;
-use App\Models\Transaksi;
 use App\Models\Users;
 use App\Models\Venue;
 use Illuminate\Database\Seeder;
@@ -127,127 +123,7 @@ class DatabaseSeeder extends Seeder
             $lapangan->update(['foto' => $path]);
         }
 
-        // Transaksi online menunggu pembayaran.
-        $pending = $this->buatTransaksi([
-            'user_id' => $user->id,
-            'lapangan_id' => $l1->id,
-            'nama_customer' => $user->nama,
-            'kontak_customer' => $user->no_hp,
-            'sumber' => 'online',
-            'tanggal' => today()->addDays(2)->toDateString(),
-            'jam_mulai' => '10:00:00',
-            'durasi' => 2,
-            'harga' => $l1->harga_per_jam,
-            'status' => 'pending',
-            'kedaluwarsa' => now()->addMinutes(15),
-        ]);
-
-        // Transaksi online lunas.
-        $lunas = $this->buatTransaksi([
-            'user_id' => $user2->id,
-            'lapangan_id' => $l3->id,
-            'nama_customer' => $user2->nama,
-            'kontak_customer' => $user2->no_hp,
-            'sumber' => 'online',
-            'tanggal' => today()->addDays(3)->toDateString(),
-            'jam_mulai' => '13:00:00',
-            'durasi' => 2,
-            'harga' => $l3->harga_per_jam,
-            'status' => 'lunas',
-        ]);
-        $this->buatPembayaran($lunas, $l3->harga_per_jam * 2, 'klik');
-
-        // Transaksi online selesai + rating.
-        $selesai = $this->buatTransaksi([
-            'user_id' => $user3->id,
-            'lapangan_id' => $l6->id,
-            'nama_customer' => $user3->nama,
-            'kontak_customer' => $user3->no_hp,
-            'sumber' => 'online',
-            'tanggal' => today()->subDays(2)->toDateString(),
-            'jam_mulai' => '18:00:00',
-            'durasi' => 2,
-            'harga' => $l6->harga_per_jam,
-            'status' => 'selesai',
-        ]);
-        $this->buatPembayaran($selesai, $l6->harga_per_jam * 2, 'qris');
-        Rating::create([
-            'transaksi_id' => $selesai->id,
-            'user_id' => $user3->id,
-            'lapangan_id' => $l6->id,
-            'nilai' => 5,
-            'komentar' => 'Lapangan bersih dan pelayanan ramah.',
-        ]);
-
-        // Transaksi online dibatalkan.
-        $this->buatTransaksi([
-            'user_id' => $user->id,
-            'lapangan_id' => $l7->id,
-            'nama_customer' => $user->nama,
-            'kontak_customer' => $user->no_hp,
-            'sumber' => 'online',
-            'tanggal' => today()->addDays(5)->toDateString(),
-            'jam_mulai' => '09:00:00',
-            'durasi' => 1,
-            'harga' => $l7->harga_per_jam,
-            'status' => 'batal',
-            'catatan' => 'Dibatalkan user.',
-        ]);
-
-        // Transaksi offline lunas (cash).
-        $offlineLunas = $this->buatTransaksi([
-            'user_id' => null,
-            'lapangan_id' => $l4->id,
-            'nama_customer' => 'Pelanggan Walk-in',
-            'kontak_customer' => '081400000001',
-            'sumber' => 'offline',
-            'tanggal' => today()->addDays(1)->toDateString(),
-            'jam_mulai' => '15:00:00',
-            'durasi' => 2,
-            'harga' => $l4->harga_per_jam,
-            'status' => 'lunas',
-            'catatan' => 'Booking langsung di tempat.',
-        ]);
-        $this->buatPembayaran($offlineLunas, $l4->harga_per_jam * 2, 'tunai');
-
-        // Transaksi offline pending (bayar di tempat).
-        $this->buatTransaksi([
-            'user_id' => null,
-            'lapangan_id' => $l5->id,
-            'nama_customer' => 'Customer Telepon',
-            'kontak_customer' => '081400000002',
-            'sumber' => 'offline',
-            'tanggal' => today()->addDays(4)->toDateString(),
-            'jam_mulai' => '11:00:00',
-            'durasi' => 1,
-            'harga' => $l5->harga_per_jam,
-            'status' => 'pending',
-            'catatan' => 'Dipesan lewat telepon.',
-        ]);
-
-        // Transaksi selesai kedua dari venue lain agar data admin lebih lengkap.
-        $selesai2 = $this->buatTransaksi([
-            'user_id' => $user2->id,
-            'lapangan_id' => $l2->id,
-            'nama_customer' => $user2->nama,
-            'kontak_customer' => $user2->no_hp,
-            'sumber' => 'online',
-            'tanggal' => today()->subDays(3)->toDateString(),
-            'jam_mulai' => '16:00:00',
-            'durasi' => 1,
-            'harga' => $l2->harga_per_jam,
-            'status' => 'selesai',
-        ]);
-        $this->buatPembayaran($selesai2, $l2->harga_per_jam, 'transfer');
-        Rating::create([
-            'transaksi_id' => $selesai2->id,
-            'user_id' => $user2->id,
-            'lapangan_id' => $l2->id,
-            'nilai' => 4,
-            'komentar' => 'Jam sesuai pesanan.',
-        ]);
-
-        $this->command?->info('Seeder selesai: '.Transaksi::query()->count().' transaksi, '.Pembayaran::query()->count().' pembayaran, '.Rating::query()->count().' rating.');
+        $this->call(TransaksiSeeder::class);
     }
 
     private function gambarDummy(): string
@@ -263,59 +139,6 @@ class DatabaseSeeder extends Seeder
             'email' => $email,
             'password' => Hash::make('password'),
             'no_hp' => $noHp,
-        ]);
-    }
-
-    /**
-     * @param  array<string, mixed>  $data
-     */
-    private function buatTransaksi(array $data): Transaksi
-    {
-        $mulai = $data['tanggal'].' '.$data['jam_mulai'];
-        $durasi = (int) $data['durasi'];
-        $harga = (int) $data['harga'];
-        $selesai = date('Y-m-d H:i:s', strtotime($mulai.' +'.$durasi.' hours'));
-
-        $transaksi = Transaksi::create([
-            'kode' => 'TRX-'.strtoupper(substr(md5($mulai.$data['lapangan_id'].$data['nama_customer']), 0, 8)),
-            'user_id' => $data['user_id'] ?? null,
-            'lapangan_id' => $data['lapangan_id'],
-            'nama_customer' => $data['nama_customer'],
-            'kontak_customer' => $data['kontak_customer'] ?? null,
-            'sumber' => $data['sumber'],
-            'tanggal_main' => $data['tanggal'],
-            'jam_mulai' => $data['jam_mulai'],
-            'jam_selesai' => substr($selesai, 11, 8),
-            'durasi_jam' => $durasi,
-            'total_harga' => $harga * $durasi,
-            'status' => $data['status'],
-            'catatan' => $data['catatan'] ?? null,
-            'kedaluwarsa_pada' => $data['kedaluwarsa'] ?? null,
-        ]);
-
-        for ($jam = 0; $jam < $durasi && $transaksi->status !== 'batal'; $jam++) {
-            $awal = date('Y-m-d H:i:s', strtotime($mulai.' +'.$jam.' hours'));
-            DetailTransaksi::create([
-                'transaksi_id' => $transaksi->id,
-                'lapangan_id' => $data['lapangan_id'],
-                'tanggal_main' => substr($awal, 0, 10),
-                'jam_mulai' => substr($awal, 11, 8),
-                'jam_selesai' => substr(date('Y-m-d H:i:s', strtotime($awal.' +1 hour')), 11, 8),
-                'harga' => $harga,
-                'subtotal' => $harga,
-            ]);
-        }
-
-        return $transaksi;
-    }
-
-    private function buatPembayaran(Transaksi $transaksi, int $jumlah, string $metode): void
-    {
-        Pembayaran::create([
-            'transaksi_id' => $transaksi->id,
-            'jumlah' => $jumlah,
-            'metode' => $metode,
-            'dibayar_pada' => now()->subDays(1),
         ]);
     }
 }

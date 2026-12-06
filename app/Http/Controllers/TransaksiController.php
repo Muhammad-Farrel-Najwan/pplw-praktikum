@@ -68,6 +68,7 @@ class TransaksiController extends Controller
         abort_if(in_array($transaksi->status, ['selesai', 'batal'], true), 403);
 
         $transaksi->detail()->delete();
+        $transaksi->pembayaran()->delete();
         $transaksi->update(['status' => 'batal']);
 
         return back()->with('status', 'Transaksi dibatalkan.');
@@ -75,9 +76,11 @@ class TransaksiController extends Controller
 
     private function batalkanJikaKedaluwarsa(Transaksi $transaksi): void
     {
-        if ($transaksi->status === 'pending'
+        if (
+            $transaksi->status === 'pending'
             && $transaksi->kedaluwarsa_pada !== null
-            && $transaksi->kedaluwarsa_pada->isPast()) {
+            && $transaksi->kedaluwarsa_pada->isPast()
+        ) {
             $transaksi->detail()->delete();
             $transaksi->update(['status' => 'batal']);
         }

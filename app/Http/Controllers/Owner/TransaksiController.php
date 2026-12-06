@@ -105,6 +105,7 @@ class TransaksiController extends Controller
         abort_if(in_array($transaksi->status, ['selesai', 'batal'], true), 403);
 
         $transaksi->detail()->delete();
+        $transaksi->pembayaran()->delete();
         $transaksi->update(['status' => 'batal']);
 
         return back()->with('status', 'Transaksi dibatalkan.');

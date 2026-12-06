@@ -17,7 +17,9 @@ class DashboardController extends Controller
             'users' => Users::query()->count(),
             'venue' => Venue::query()->count(),
             'transaksi' => Transaksi::query()->count(),
-            'pendapatan' => Pembayaran::query()->sum('jumlah'),
+            'pendapatan' => Pembayaran::query()->whereHas('transaksi', function ($query) {
+                $query->where('status', 'selesai');
+            })->sum('jumlah'),
         ];
 
         $transaksiTerbaru = Transaksi::query()

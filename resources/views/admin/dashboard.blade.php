@@ -8,7 +8,7 @@
         <x-stat-card label="Users" :value="$statistik['users']" tone="brand" />
         <x-stat-card label="Venue" :value="$statistik['venue']" tone="sky" />
         <x-stat-card label="Transaksi" :value="$statistik['transaksi']" tone="amber" />
-        <x-stat-card label="Total pembayaran" :value="'Rp '.number_format($statistik['pendapatan'], 0, ',', '.')" tone="violet" />
+        <x-stat-card label="Total pembayaran (selesai)" :value="'Rp '.number_format($statistik['pendapatan'], 0, ',', '.')" tone="violet" />
     </div>
 
     <h2 class="mt-8 text-lg font-bold text-ink-900">Transaksi terbaru</h2>
