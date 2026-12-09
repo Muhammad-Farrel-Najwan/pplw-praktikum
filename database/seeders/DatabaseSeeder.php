@@ -20,6 +20,8 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        $this->call(WilayahSeeder::class);
+
         if (Roles::query()->exists()) {
             $this->command?->info('Seeder dilewati: data demo sudah ada.');
 
