@@ -108,6 +108,8 @@ Route::middleware(['cek.login', 'cek.role:admin'])->prefix('admin')->name('admin
     Route::put('/wilayah/kecamatan/{kecamatan}', [Admin\WilayahController::class, 'updateKecamatan'])->name('wilayah.kecamatan.update');
     Route::delete('/wilayah/kecamatan/{kecamatan}', [Admin\WilayahController::class, 'destroyKecamatan'])->name('wilayah.kecamatan.destroy');
 
+    Route::get('/laporan', [Admin\LaporanController::class, 'index'])->name('laporan.index');
+
     Route::get('/transaksi', [Admin\TransaksiController::class, 'index'])->name('transaksi.index');
     Route::get('/transaksi/{transaksi}', [Admin\TransaksiController::class, 'show'])->name('transaksi.show');
 

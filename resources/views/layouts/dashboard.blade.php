@@ -36,6 +36,7 @@
                     <a href="{{ route('admin.transaksi.index') }}" class="sidebar-link {{ request()->routeIs('admin.transaksi.*') ? 'sidebar-link-active' : '' }}">Transaksi</a>
                     <a href="{{ route('admin.pembayaran.index') }}" class="sidebar-link {{ request()->routeIs('admin.pembayaran.*') ? 'sidebar-link-active' : '' }}">Pembayaran</a>
                     <a href="{{ route('admin.rating.index') }}" class="sidebar-link {{ request()->routeIs('admin.rating.*') ? 'sidebar-link-active' : '' }}">Rating</a>
+                    <a href="{{ route('admin.laporan.index') }}" class="sidebar-link {{ request()->routeIs('admin.laporan.*') ? 'sidebar-link-active' : '' }}">Laporan &amp; Rekap</a>
                 @elseif ($role === 'pemilik')
                     <p class="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-ink-500">Pemilik</p>
                     <a href="{{ route('owner.dashboard') }}" class="sidebar-link {{ request()->routeIs('owner.dashboard') ? 'sidebar-link-active' : '' }}">Dashboard</a>
