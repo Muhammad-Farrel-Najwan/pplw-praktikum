@@ -9,7 +9,7 @@
   Pilih jam, bayar, lalu datang dan main.</p>
 
   <p>
-    <a href="https://app-production-776dda5c.up.railway.app">
+    <a href="https://locarena.up.railway.app">
       <img src="https://img.shields.io/badge/Live_Demo-Buka_Aplikasi-059669?style=for-the-badge&logo=railway&logoColor=white" alt="Live Demo">
     </a>
     <img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel 13">
