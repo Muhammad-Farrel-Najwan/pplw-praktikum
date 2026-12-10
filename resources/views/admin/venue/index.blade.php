@@ -4,7 +4,18 @@
 @section('title', 'Kelola Venue')
 
 @section('content')
-    <x-page-header title="Venue" description="Aktifkan atau nonaktifkan tayang venue." />
+    <x-page-header title="Venue" description="Cari, aktifkan, atau nonaktifkan tayang venue." />
+
+    <form method="GET" action="{{ route('admin.venue.index') }}" class="mb-5 flex flex-wrap items-end gap-3">
+        <div>
+            <label class="form-label" for="q">Cari venue, alamat, atau pemilik</label>
+            <input id="q" name="q" type="search" value="{{ $q }}" class="form-input w-72" placeholder="Contoh: Dago atau Budi">
+        </div>
+        <button type="submit" class="btn-secondary">Cari</button>
+        @if ($q !== '')
+            <a href="{{ route('admin.venue.index') }}" class="py-2 text-sm font-semibold text-ink-500">Reset</a>
+        @endif
+    </form>
 
     <div class="table-wrap">
         <table class="table">
@@ -28,7 +39,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="6" class="py-10 text-center text-sm text-ink-500">Belum ada venue.</td></tr>
+                    <tr><td colspan="6" class="py-10 text-center text-sm text-ink-500">Belum ada venue{{ $q !== '' ? ' yang cocok dengan "'.$q.'"' : '' }}.</td></tr>
                 @endforelse
             </tbody>
         </table>
