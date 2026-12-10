@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="Sebelum: booking lewat chat berantakan. Sesudah: slot lapangan rapi di LocArena">
+  <title>Sebelum dan sesudah memakai LocArena</title>
+  <style>
+    text { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 2.6px; fill: #94a3b8; }
+    .card-title { font-size: 21px; font-weight: 700; }
+    .bubble-text { font-size: 13.5px; fill: #334155; }
+    .slot-text { font-size: 13.5px; font-weight: 600; text-anchor: middle; }
+    .pop { animation: pop 11s ease-in-out infinite both; }
+    @keyframes pop {
+      0%        { opacity: 0; transform: translateY(14px) scale(.96); }
+      6%        { opacity: 1; transform: translateY(0) scale(1); }
+      88%       { opacity: 1; transform: translateY(0) scale(1); }
+      97%, 100% { opacity: 0; transform: translateY(0) scale(1); }
+    }
+    .arrow { animation: nudge 2.2s ease-in-out infinite; transform-origin: 600px 215px; }
+    @keyframes nudge {
+      0%, 100% { transform: translateX(0) scale(1); }
+      50%      { transform: translateX(5px) scale(1.05); }
+    }
+    .pulse { animation: warnPulse 2.6s ease-in-out infinite; }
+    @keyframes warnPulse {
+      0%, 100% { opacity: .55; }
+      50%      { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pop, .arrow, .pulse { animation: none !important; opacity: 1 !important; }
+    }
+  </style>
+
+  <!-- ===== KARTU SEBELUM ===== -->
+  <rect x="40" y="30" width="520" height="370" rx="20" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text class="eyebrow" x="72" y="76">SEBELUM</text>
+  <text class="card-title" x="72" y="110" fill="#334155">Chat &amp; telepon</text>
+
+  <g class="pop" style="animation-delay:.2s">
+    <rect x="72" y="132" width="330" height="50" rx="14" fill="#eef2f7"/>
+    <text class="bubble-text" x="88" y="163">Halo, Sabtu jam 8 masih ada?</text>
+  </g>
+
+  <g class="pop" style="animation-delay:.7s">
+    <rect x="232" y="196" width="300" height="50" rx="14" fill="#e0f2fe"/>
+    <text class="bubble-text" x="248" y="227">Kayaknya udah dibooking deh</text>
+  </g>
+
+  <g class="pop" style="animation-delay:1.2s">
+    <rect x="72" y="260" width="240" height="50" rx="14" fill="#eef2f7"/>
+    <text class="bubble-text" x="88" y="291">Harga berapa ya?</text>
+  </g>
+
+  <g class="pop" style="animation-delay:1.8s">
+    <rect x="72" y="326" width="232" height="38" rx="10" fill="#fee2e2" stroke="#fecaca"/>
+    <circle class="pulse" cx="94" cy="345" r="5" fill="#ef4444"/>
+    <text x="110" y="350" font-size="13px" font-weight="600" fill="#b91c1c">Jadwal bentrok, harga kabur</text>
+  </g>
+
+  <!-- ===== PANAH ===== -->
+  <g class="arrow">
+    <circle cx="600" cy="215" r="26" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+    <path d="M588 215 H611 M603 207 L611 215 L603 223" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- ===== KARTU SESUDAH ===== -->
+  <rect x="640" y="30" width="520" height="370" rx="20" fill="#f8fafc" stroke="#d1fae5" stroke-width="1.5"/>
+  <text class="eyebrow" x="672" y="76" fill="#059669">SESUDAH</text>
+  <text class="card-title" x="672" y="110" fill="#059669">LocArena</text>
+
+  <g class="pop" style="animation-delay:.9s">
+    <rect x="672" y="132" width="104" height="46" rx="10" fill="#ecfdf5" stroke="#059669"/>
+    <text class="slot-text" x="724" y="160" fill="#047857">07:00</text>
+  </g>
+  <g class="pop" style="animation-delay:1.05s">
+    <rect x="790" y="132" width="104" height="46" rx="10" fill="#e2e8f0" stroke="#cbd5e1"/>
+    <text class="slot-text" x="842" y="160" fill="#94a3b8">08:00</text>
+  </g>
+  <g class="pop" style="animation-delay:1.2s">
+    <rect x="908" y="132" width="104" height="46" rx="10" fill="#ecfdf5" stroke="#059669"/>
+    <text class="slot-text" x="960" y="160" fill="#047857">09:00</text>
+  </g>
+  <g class="pop" style="animation-delay:1.35s">
+    <rect x="1026" y="132" width="104" height="46" rx="10" fill="#ecfdf5" stroke="#059669"/>
+    <text class="slot-text" x="1078" y="160" fill="#047857">10:00</text>
+  </g>
+
+  <g class="pop" style="animation-delay:1.5s">
+    <rect x="672" y="192" width="104" height="46" rx="10" fill="#ecfdf5" stroke="#059669"/>
+    <text class="slot-text" x="724" y="220" fill="#047857">11:00</text>
+  </g>
+  <g class="pop" style="animation-delay:1.65s">
+    <rect x="790" y="192" width="104" height="46" rx="10" fill="#ecfdf5" stroke="#059669"/>
+    <text class="slot-text" x="842" y="220" fill="#047857">12:00</text>
+  </g>
+  <g class="pop" style="animation-delay:1.8s">
+    <rect x="908" y="192" width="104" height="46" rx="10" fill="#e2e8f0" stroke="#cbd5e1"/>
+    <text class="slot-text" x="960" y="220" fill="#94a3b8">13:00</text>
+  </g>
+  <g class="pop" style="animation-delay:1.95s">
+    <rect x="1026" y="192" width="104" height="46" rx="10" fill="#ecfdf5" stroke="#059669"/>
+    <text class="slot-text" x="1078" y="220" fill="#047857">14:00</text>
+  </g>
+
+  <line x1="672" y1="258" x2="1130" y2="258" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <g class="pop" style="animation-delay:2.3s">
+    <rect x="672" y="274" width="88" height="34" rx="9" fill="#d1fae5"/>
+    <text x="716" y="296" font-size="13px" font-weight="700" fill="#047857" text-anchor="middle">Lunas</text>
+    <text x="776" y="296" font-size="13.5px" fill="#334155">LCA-2401 · 20:00–21:00</text>
+  </g>
+
+  <text x="672" y="340" font-size="12.5px" fill="#64748b">Slot terkunci, tidak bisa double booking.</text>
+  <text x="672" y="364" font-size="12.5px" fill="#64748b">Riwayat dan pembayaran tercatat rapi.</text>
+</svg>

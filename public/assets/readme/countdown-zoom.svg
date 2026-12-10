@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440" role="img" aria-label="Infinite zoom batas pembayaran 15 menit: transaksi pending, slot lapangan, pembayaran lunas">
+  <title>Batas pembayaran 15 menit</title>
+  <style>
+    text { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    .zoom {
+      transform-box: view-box;
+      transform-origin: 300px 220px;
+      animation: zoom 10s cubic-bezier(.4, 0, .2, 1) infinite;
+    }
+    @keyframes zoom {
+      0%   { transform: scale(.72); opacity: 0; }
+      10%  { transform: scale(1);   opacity: 1; }
+      25%  { transform: scale(1);   opacity: 1; }
+      50%  { transform: scale(3.2); opacity: 0; }
+      100% { transform: scale(3.2); opacity: 0; }
+    }
+    .big { font-size: 46px; font-weight: 800; fill: #059669; text-anchor: middle; }
+    .big-sm { font-size: 40px; font-weight: 800; fill: #059669; text-anchor: middle; }
+    .mid { font-size: 17px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+    .small { font-size: 12.5px; fill: #64748b; text-anchor: middle; }
+    .chip-text { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    @media (prefers-reduced-motion: reduce) {
+      .zoom { animation: none !important; opacity: 1 !important; transform: none !important; }
+      .z2, .z3, .z4 { display: none; }
+    }
+  </style>
+
+  <!-- ===== FRAME 1: hitungan 15 menit ===== -->
+  <g class="zoom z1" style="animation-delay:0s">
+    <rect x="185" y="105" width="230" height="230" rx="22" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+    <rect x="197" y="117" width="206" height="206" rx="16" fill="none" stroke="#a7f3d0" stroke-width="1.5" stroke-dasharray="4 6"/>
+    <text class="big" x="300" y="205">15:00</text>
+    <text class="small" x="300" y="238">batas pembayaran</text>
+  </g>
+
+  <!-- ===== FRAME 2: transaksi pending ===== -->
+  <g class="zoom z2" style="animation-delay:2.5s">
+    <rect x="185" y="105" width="230" height="230" rx="22" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+    <rect x="197" y="117" width="206" height="206" rx="16" fill="none" stroke="#a7f3d0" stroke-width="1.5" stroke-dasharray="4 6"/>
+    <rect x="245" y="163" width="110" height="34" rx="9" fill="#fef3c7" stroke="#fcd34d"/>
+    <text class="chip-text" x="300" y="186" fill="#b45309">pending</text>
+    <text class="mid" x="300" y="224">LCA-2401</text>
+    <text class="small" x="300" y="250">menunggu bayar</text>
+  </g>
+
+  <!-- ===== FRAME 3: slot lapangan ===== -->
+  <g class="zoom z3" style="animation-delay:5s">
+    <rect x="185" y="105" width="230" height="230" rx="22" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+    <rect x="197" y="117" width="206" height="206" rx="16" fill="none" stroke="#a7f3d0" stroke-width="1.5" stroke-dasharray="4 6"/>
+    <text class="big-sm" x="300" y="210">20:00</text>
+    <text class="small" x="300" y="240">detail_transaksi</text>
+  </g>
+
+  <!-- ===== FRAME 4: pembayaran ===== -->
+  <g class="zoom z4" style="animation-delay:7.5s">
+    <rect x="185" y="105" width="230" height="230" rx="22" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+    <rect x="197" y="117" width="206" height="206" rx="16" fill="none" stroke="#a7f3d0" stroke-width="1.5" stroke-dasharray="4 6"/>
+    <rect x="252" y="166" width="96" height="34" rx="9" fill="#d1fae5"/>
+    <text class="chip-text" x="300" y="189" fill="#047857">lunas</text>
+    <text class="mid" x="300" y="226">pembayaran</text>
+    <text class="small" x="300" y="252">slot terkunci</text>
+  </g>
+</svg>
