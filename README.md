@@ -1,13 +1,5 @@
 <div align="center">
-  <img src="public/logo.svg" alt="LocArena" width="96" height="88">
-
-  <h1>LocArena</h1>
-
-  <p><strong>Main tanpa drama. Booking lapangan jadi gampang.</strong></p>
-
-  <p>
-    <img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=700&size=21&pause=1000&color=059669&center=true&vCenter=true&width=720&lines=Main+tanpa+drama.;Booking+lapangan+jadi+gampang.;Cari+%E2%80%A2+Pesan+%E2%80%A2+Bayar+%E2%80%A2+Main" alt="LocArena — Main tanpa drama">
-  </p>
+  <img src="public/assets/readme/hero.svg" alt="LocArena — Main tanpa drama. Booking lapangan jadi gampang." width="100%">
 
   <p>Temukan futsal, badminton, basket, tenis, dan voli di sekitarmu.<br>
   Pilih jam, bayar, lalu datang dan main.</p>
@@ -30,9 +22,6 @@
 </div>
 
 ---
-
-> [!NOTE]
-> README ini menggabungkan dokumentasi produk **LocArena** dengan format laporan **UAS Pemrograman Web (Laravel)** mata kuliah Pengembangan Perangkat Lunak Web (Framework) Praktikum. Bagian **1–7** mengikuti urutan tugas; lampiran berisi arsitektur, struktur proyek, pengujian, deployment, dan daftar `[ISI MANUAL]`.
 
 ## Daftar Isi
 
@@ -76,6 +65,12 @@ Mencari lapangan olahraga masih sering dilakukan lewat chat, telepon, atau pesan
 - **Pemilik venue** dapat mengelola venue, lapangan, foto, jam operasional, dan booking manual dalam satu dashboard.
 - **Admin** dapat menjaga kualitas data melalui master wilayah, jenis lapangan, monitoring venue, transaksi, pembayaran, dan rating.
 - **Sistem** membantu mencegah double booking, membatalkan transaksi kedaluwarsa, dan mengubah transaksi yang sudah selesai.
+
+<div align="center">
+  <img src="public/assets/readme/before-after.svg" alt="Sebelum: booking lewat chat berantakan. Sesudah: slot lapangan rapi di LocArena." width="100%">
+  <br>
+  <sub>Sebelum: jadwal dan harga tersebar di chat. Sesudah: slot, status, dan pembayaran tercatat di satu tempat.</sub>
+</div>
 
 ### 1.3 Fitur Utama
 
@@ -172,8 +167,7 @@ journey
 | Muchammad Robeth Akhyaar | 434251081 | Anggota 2 — Frontend & Owner Module | **M2 — Venue & Lapangan**; **T3 — Booking Manual**, **T4 — Rating** | Layout Blade (`layouts/*`), halaman Guest/User, dashboard setiap role, CRUD venue/lapangan/foto, jadwal operasional, booking manual walk-in, halaman dan filter rating |
 | Muhammad Farrel Najwan | 434251078 | Anggota 3 — QA & Documentation | **M3 — Wilayah**; **T5 — Laporan & Rekap** | Pengujian otomatis (42 feature test + 12 unit test), README dan ERD, Docker (`Dockerfile` + `docker-compose.yml`), master wilayah, dashboard/rekap agregat, dokumentasi Query Builder dan daftar `[ISI MANUAL]` |
 
-> [!NOTE]
-> Pembagian di atas mengikuti brief kelompok. **M1–M3** adalah tiga modul master; satu modul dapat terdiri atas beberapa tabel relasi. **M2** mencakup `venue`, `lapangan`, `foto_venue`, dan `jadwal_operasional`; **M3** mencakup `provinsi`, `kota`, dan `kecamatan`.
+Pembagian di atas mengikuti brief kelompok. **M1–M3** adalah tiga modul master; satu modul dapat terdiri atas beberapa tabel relasi. **M2** mencakup `venue`, `lapangan`, `foto_venue`, dan `jadwal_operasional`; **M3** mencakup `provinsi`, `kota`, dan `kecamatan`.
 
 ---
 
@@ -393,8 +387,7 @@ erDiagram
 | `kota.provinsi_id` → `provinsi.id` | `cascadeOnDelete` |
 | `kecamatan.kota_id` → `kota.id` | `cascadeOnDelete` |
 
-> [!NOTE]
-> `transaksi.user_id` boleh `NULL` karena booking manual/walk-in tidak terhubung ke akun penyewa. `password_reset_tokens` sudah ada di migration, tetapi route reset password belum terdaftar di `routes/web.php` — lihat `[ISI MANUAL]` di Lampiran E.
+`transaksi.user_id` boleh `NULL` karena booking manual/walk-in tidak terhubung ke akun penyewa. `password_reset_tokens` sudah ada di migration, tetapi route reset password belum terdaftar di `routes/web.php` — lihat `[ISI MANUAL]` di Lampiran E.
 
 ---
 
@@ -455,8 +448,7 @@ erDiagram
 | Owner | `/owner/*` | `cek.login`, `cek.role:pemilik` | Hanya role `pemilik` |
 | Admin | `/admin/*` | `cek.login`, `cek.role:admin` | Hanya role `admin` |
 
-> [!IMPORTANT]
-> Kode nyata memiliki **tiga role login** (`admin`, `pemilik`, `user`). Karena template UAS hanya menyediakan kolom `Guest`, `Role 1`, dan `Role 2`, tabel utama di atas memakai format tiga kolom, lalu akses Admin diletakkan pada tabel 4.3 agar tidak ada informasi yang hilang.
+Kode nyata memiliki **tiga role login** (`admin`, `pemilik`, `user`). Karena template UAS hanya menyediakan kolom `Guest`, `Role 1`, dan `Role 2`, tabel utama di atas memakai format tiga kolom, lalu akses Admin diletakkan pada tabel 4.3 agar tidak ada informasi yang hilang.
 
 ```mermaid
 flowchart LR
@@ -505,8 +497,7 @@ flowchart LR
 - **Hapus/ubah:** belum ada route update/delete untuk wilayah; data sengaja dijadikan referensi yang stabil.
 - **Gap:** `[ISI MANUAL: tambahkan update/delete/pencarian/pagination M3 jika diwajibkan]`.
 
-> [!NOTE]
-> `roles` adalah master pendukung RBAC (3 baris: `admin`, `pemilik`, `user`) dan `users` adalah data akun. Keduanya tidak dihitung sebagai M1–M3, tetapi tetap digambarkan di ERD dan dipakai pada matriks hak akses.
+`roles` adalah master pendukung RBAC (3 baris: `admin`, `pemilik`, `user`) dan `users` adalah data akun. Keduanya tidak dihitung sebagai M1–M3, tetapi tetap digambarkan di ERD dan dipakai pada matriks hak akses.
 
 ### 5.2 Relasi Eloquent
 
@@ -526,6 +517,12 @@ flowchart LR
 | `DetailTransaksi` | `belongsTo Transaksi` (`transaksi`); `belongsTo Lapangan` (`lapangan`) |
 | `Pembayaran` | `belongsTo Transaksi` (`transaksi`) |
 | `Rating` | `belongsTo Transaksi` (`transaksi`); `belongsTo Users` (`users`); `belongsTo Lapangan` (`lapangan`) |
+
+<div align="center">
+  <img src="public/assets/readme/exploded-court.svg" alt="Exploded view empat lapis data booking: venue, lapangan, jadwal_operasional, detail_transaksi." width="100%">
+  <br>
+  <sub>Satu booking menyentuh empat lapis data. Lapisan yang sama dipakai saat validasi slot dan saat rekap laporan.</sub>
+</div>
 
 ### 5.3 Daftar Transaksi
 
@@ -628,6 +625,12 @@ stateDiagram-v2
 
 Selain scheduler, pengecekan kedaluwarsa juga dilakukan saat user membuka detail transaksi atau halaman pembayaran.
 
+<div align="center">
+  <img src="public/assets/readme/countdown-zoom.svg" alt="Infinite zoom batas pembayaran 15 menit: transaksi pending, slot lapangan, lalu lunas." width="420">
+  <br>
+  <sub>Batas 15 menit: transaksi pending mengunci slot, lalu berubah lunas atau dibatalkan scheduler.</sub>
+</div>
+
 #### Alur booking sederhana
 
 ```mermaid
@@ -709,17 +712,10 @@ sequenceDiagram
 
 ### 5.6 Catatan Implementasi
 
-> [!TIP]
-> **Header-detail + `DB::transaction`:** T1 dan T3 menyimpan header `transaksi` dan detail per jam `detail_transaksi` dalam satu transaksi database. Jika salah satu insert gagal, seluruh proses dibatalkan.
-
-> [!NOTE]
-> **Dua role:** T1 melibatkan User yang membuat booking dan Pemilik yang dapat membatalkan transaksi di venue miliknya, ditambah scheduler yang menyelesaikan transaksi; T2 hanya melibatkan User sebagai pembayar (Pemilik/Admin bersifat read-only). T3 hanya melibatkan Pemilik dan scheduler karena customer walk-in tidak memiliki akun.
-
-> [!WARNING]
-> **Query Builder:** kode saat ini belum memiliki laporan `join`/`groupBy`/`selectRaw`. Dashboard hanya memakai agregat Eloquent. Jika dosen mewajibkan laporan Query Builder, fitur ini harus ditambahkan sebelum README diklaim lengkap.
-
-> [!NOTE]
-> **Atomisitas:** pembatalan transaksi di controller menghapus detail/pembayaran lalu mengubah status tanpa `DB::transaction`. Pembayaran T2 juga menulis `pembayaran` dan update status secara berurutan. Secara fungsional fitur berjalan, tetapi belum atomik jika terjadi kegagalan di tengah proses.
+- **Header-detail + `DB::transaction`:** T1 dan T3 menyimpan header `transaksi` dan detail per jam `detail_transaksi` dalam satu transaksi database. Jika salah satu insert gagal, seluruh proses dibatalkan.
+- **Dua role:** T1 melibatkan User yang membuat booking dan Pemilik yang dapat membatalkan transaksi di venue miliknya, ditambah scheduler yang menyelesaikan transaksi; T2 hanya melibatkan User sebagai pembayar (Pemilik/Admin bersifat read-only). T3 hanya melibatkan Pemilik dan scheduler karena customer walk-in tidak memiliki akun.
+- **Query Builder:** kode saat ini belum memiliki laporan `join`/`groupBy`/`selectRaw`. Dashboard hanya memakai agregat Eloquent. Jika dosen mewajibkan laporan Query Builder, fitur ini harus ditambahkan sebelum README diklaim lengkap.
+- **Atomisitas:** pembatalan transaksi di controller menghapus detail/pembayaran lalu mengubah status tanpa `DB::transaction`. Pembayaran T2 juga menulis `pembayaran` dan update status secara berurutan. Secara fungsional fitur berjalan, tetapi belum atomik jika terjadi kegagalan di tengah proses.
 
 ---
 
@@ -781,14 +777,13 @@ Atau melalui `psql`:
 CREATE DATABASE bookarena;
 ```
 
-> [!IMPORTANT]
-> `phpunit.xml` memakai database test **`projectku_test`** dengan koneksi `pgsql`. Agar `php artisan test` bisa berjalan, buat juga database tersebut:
->
-> ```bash
-> createdb -U postgres projectku_test
-> ```
->
-> Jika ingin memakai nama lain, ubah `DB_DATABASE` pada `phpunit.xml` atau sediakan database dengan nama tersebut.
+`phpunit.xml` memakai database test **`projectku_test`** dengan koneksi `pgsql`. Agar `php artisan test` bisa berjalan, buat juga database tersebut:
+
+```bash
+createdb -U postgres projectku_test
+```
+
+Jika ingin memakai nama lain, ubah `DB_DATABASE` pada `phpunit.xml` atau sediakan database dengan nama tersebut.
 
 ### 6.4 Migrasi dan Seeder
 
@@ -1055,8 +1050,7 @@ Test yang tersedia:
 | `TransaksiSeederTest` | Konsistensi 10 transaksi demo: status, total, pembayaran, rating, detail |
 | `tests/Unit/ModelLabelTest.php` | Label status/badge transaksi dan fallback nama role pengguna (12 unit test) |
 
-> [!NOTE]
-> Seluruh suite sudah diverifikasi pada 10 Desember 2026: `php artisan test` menghasilkan **54 test lulus dengan 308 assertion**. Feature test mencakup autentikasi, halaman publik/user/owner/admin, booking online, booking manual, pembayaran, rating, foto, dan seeder. Unit test mencakup label status/badge transaksi serta fallback nama role pengguna.
+Seluruh suite sudah diverifikasi pada 10 Desember 2026: `php artisan test` menghasilkan **54 test lulus dengan 308 assertion**. Feature test mencakup autentikasi, halaman publik/user/owner/admin, booking online, booking manual, pembayaran, rating, foto, dan seeder. Unit test mencakup label status/badge transaksi serta fallback nama role pengguna.
 
 ---
 
@@ -1111,8 +1105,7 @@ Dokumentasi deployment:
 - **Auto-deploy:** push ke branch `main` memicu build dari `Dockerfile`, lalu container menjalankan migrasi, seeding idempotent, optimasi, dan `php artisan serve`.
 - **Variabel tambahan:** `RAILWAY_RUN_UID=0`.
 
-> [!NOTE]
-> Detail service, volume, healthcheck, dan domain Railway berada di luar repositori ini. Konfigurasi aktual tetap dikelola melalui dashboard Railway.
+Detail service, volume, healthcheck, dan domain Railway berada di luar repositori ini. Konfigurasi aktual tetap dikelola melalui dashboard Railway.
 
 ---
 
