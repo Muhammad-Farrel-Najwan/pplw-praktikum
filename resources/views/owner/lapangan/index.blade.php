@@ -8,7 +8,11 @@
         <a href="{{ route('owner.lapangan.create') }}" class="btn-primary">+ Tambah lapangan</a>
     </x-page-header>
 
-    <form method="GET" action="{{ route('owner.lapangan.index') }}" class="mb-5 flex items-end gap-3">
+    <form method="GET" action="{{ route('owner.lapangan.index') }}" class="mb-5 flex flex-wrap items-end gap-3">
+        <div>
+            <label class="form-label" for="q">Cari lapangan</label>
+            <input id="q" name="q" type="search" value="{{ $q }}" class="form-input w-64" placeholder="Nama lapangan atau venue">
+        </div>
         <div>
             <label class="form-label" for="venue_id">Venue</label>
             <select id="venue_id" name="venue_id" class="form-input w-64">
@@ -19,6 +23,9 @@
             </select>
         </div>
         <button type="submit" class="btn-secondary">Filter</button>
+        @if ($q !== '' || $venueId !== null)
+            <a href="{{ route('owner.lapangan.index') }}" class="py-2 text-sm font-semibold text-ink-500">Reset</a>
+        @endif
     </form>
 
     <div class="table-wrap">
@@ -41,9 +48,10 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="6" class="py-10 text-center text-sm text-ink-500">Belum ada lapangan.</td></tr>
+                    <tr><td colspan="6" class="py-10 text-center text-sm text-ink-500">Belum ada lapangan{{ $q !== '' ? ' yang cocok dengan "'.$q.'"' : '' }}.</td></tr>
                 @endforelse
             </tbody>
         </table>
     </div>
+    <div class="mt-6">{{ $lapangan->links() }}</div>
 @endsection

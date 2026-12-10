@@ -18,18 +18,25 @@ class LapanganController extends Controller
     {
         $venueIds = Venue::query()->where('owner_id', auth()->id())->pluck('id');
         $venueId = $request->integer('venue_id') ?: null;
+        $q = trim((string) $request->query('q', ''));
 
         $lapangan = Lapangan::query()
             ->whereIn('venue_id', $venueIds)
             ->when($venueId !== null, fn ($query) => $query->where('venue_id', $venueId))
+            ->when($q !== '', fn ($query) => $query->where(function ($sub) use ($q) {
+                $sub->whereLike('nama', '%'.$q.'%')
+                    ->orWhereHas('venue', fn ($venue) => $venue->whereLike('nama', '%'.$q.'%'));
+            }))
             ->with(['venue', 'jenis'])
             ->latest()
-            ->get();
+            ->paginate(10)
+            ->withQueryString();
 
         return view('owner.lapangan.index', [
             'lapangan' => $lapangan,
             'venue' => Venue::query()->where('owner_id', auth()->id())->orderBy('nama')->get(),
             'venueId' => $venueId,
+            'q' => $q,
         ]);
     }
 
