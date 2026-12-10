@@ -60,6 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const provinceSelect = document.querySelector('[data-province-select]');
     const citySelect = document.querySelector('[data-city-select]');
+    const districtSelect = document.querySelector('[data-district-select]');
 
     if (provinceSelect && citySelect) {
         const filterCities = () => {
@@ -78,7 +79,25 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         };
 
-        provinceSelect.addEventListener('change', filterCities);
+        provinceSelect.addEventListener('change', () => {
+            filterCities();
+
+            if (districtSelect) {
+                districtSelect.value = '';
+            }
+        });
+
+        // Daftar kecamatan dimuat oleh server sesuai kota yang dipilih.
+        citySelect.addEventListener('change', () => {
+            if (districtSelect) {
+                districtSelect.value = '';
+            }
+
+            if (citySelect.form) {
+                citySelect.form.submit();
+            }
+        });
+
         filterCities();
     }
 });

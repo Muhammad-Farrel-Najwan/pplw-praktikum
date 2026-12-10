@@ -29,8 +29,9 @@
                 </div>
                 <div>
                     <label class="form-label" for="kecamatan_id">Kecamatan</label>
-                    <select id="kecamatan_id" name="kecamatan_id" class="form-input">
-                        <option value="">Semua</option>
+                    <select id="kecamatan_id" name="kecamatan_id" class="form-input"
+                            data-district-select @disabled($kecamatan->isEmpty())>
+                        <option value="">{{ $kecamatan->isEmpty() ? 'Pilih kota dulu' : 'Semua' }}</option>
                         @foreach ($kecamatan as $item)
                             <option value="{{ $item->id }}" @selected($filters['kecamatan_id'] === $item->id)>{{ $item->nama }}</option>
                         @endforeach

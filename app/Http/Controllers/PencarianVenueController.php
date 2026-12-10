@@ -23,6 +23,19 @@ class PencarianVenueController extends Controller
             'harga_max' => $request->integer('harga_max') ?: null,
         ];
 
+        // Kecamatan hanya dimuat untuk kota terpilih agar dropdown tidak
+        // menampilkan seluruh kecamatan Indonesia sekaligus.
+        $kotaUntukKecamatan = $filters['kota_id'];
+
+        if ($kotaUntukKecamatan === null && $filters['kecamatan_id'] !== null) {
+            $kotaUntukKecamatan = Kecamatan::query()->whereKey($filters['kecamatan_id'])->value('kota_id');
+        }
+
+        // Jaga agar pilihan provinsi/kota tetap konsisten saat hanya salah satu diisi.
+        if ($filters['provinsi_id'] === null && $kotaUntukKecamatan !== null) {
+            $filters['provinsi_id'] = Kota::query()->whereKey($kotaUntukKecamatan)->value('provinsi_id');
+        }
+
         $venues = Venue::query()
             ->where('status', 'aktif')
             ->with([
@@ -55,7 +68,9 @@ class PencarianVenueController extends Controller
             'venues' => $venues,
             'provinsi' => Provinsi::query()->orderBy('nama')->get(),
             'kota' => Kota::query()->orderBy('nama')->get(),
-            'kecamatan' => Kecamatan::query()->orderBy('nama')->get(),
+            'kecamatan' => $kotaUntukKecamatan !== null
+                ? Kecamatan::query()->where('kota_id', $kotaUntukKecamatan)->orderBy('nama')->get()
+                : collect(),
             'jenis' => JenisLapangan::query()->orderBy('nama')->get(),
             'filters' => $filters,
         ];
