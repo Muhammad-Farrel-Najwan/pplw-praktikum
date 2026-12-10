@@ -8,6 +8,17 @@
         <a href="{{ route('owner.venue.create') }}" class="btn-primary">+ Tambah venue</a>
     </x-page-header>
 
+    <form method="GET" action="{{ route('owner.venue.index') }}" class="mb-5 flex flex-wrap items-end gap-3">
+        <div>
+            <label class="form-label" for="q">Cari venue</label>
+            <input id="q" name="q" type="search" value="{{ $q }}" class="form-input w-72" placeholder="Nama atau alamat venue">
+        </div>
+        <button type="submit" class="btn-secondary">Cari</button>
+        @if ($q !== '')
+            <a href="{{ route('owner.venue.index') }}" class="py-2 text-sm font-semibold text-ink-500">Reset</a>
+        @endif
+    </form>
+
     <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         @forelse ($venue as $item)
             <div class="card card-body">
@@ -28,10 +39,14 @@
             </div>
         @empty
             <div class="md:col-span-2 lg:col-span-3">
-                <x-empty-state title="Belum ada venue" description="Tambahkan venue pertama Anda untuk mulai menerima booking.">
+                <x-empty-state
+                    :title="$q !== '' ? 'Venue tidak ditemukan' : 'Belum ada venue'"
+                    :description="$q !== '' ? 'Tidak ada venue yang cocok dengan pencarian Anda.' : 'Tambahkan venue pertama Anda untuk mulai menerima booking.'"
+                >
                     <a href="{{ route('owner.venue.create') }}" class="btn-primary">Tambah venue</a>
                 </x-empty-state>
             </div>
         @endforelse
     </div>
+    <div class="mt-6">{{ $venue->links() }}</div>
 @endsection

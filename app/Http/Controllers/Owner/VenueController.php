@@ -15,15 +15,21 @@ use Illuminate\View\View;
 
 class VenueController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
+        $q = trim((string) $request->query('q', ''));
+
         $venue = Venue::query()
             ->where('owner_id', auth()->id())
+            ->when($q !== '', fn ($query) => $query->where(function ($sub) use ($q) {
+                $sub->whereLike('nama', '%'.$q.'%')->orWhereLike('alamat', '%'.$q.'%');
+            }))
             ->with(['kecamatan.kota.provinsi', 'lapangan', 'foto'])
             ->latest()
-            ->get();
+            ->paginate(9)
+            ->withQueryString();
 
-        return view('owner.venue.index', ['venue' => $venue]);
+        return view('owner.venue.index', ['venue' => $venue, 'q' => $q]);
     }
 
     public function create(): View
