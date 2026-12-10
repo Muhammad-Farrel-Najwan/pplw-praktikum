@@ -99,8 +99,14 @@ Route::middleware(['cek.login', 'cek.role:admin'])->prefix('admin')->name('admin
 
     Route::get('/wilayah', [Admin\WilayahController::class, 'index'])->name('wilayah.index');
     Route::post('/wilayah/provinsi', [Admin\WilayahController::class, 'storeProvinsi'])->name('wilayah.provinsi');
+    Route::put('/wilayah/provinsi/{provinsi}', [Admin\WilayahController::class, 'updateProvinsi'])->name('wilayah.provinsi.update');
+    Route::delete('/wilayah/provinsi/{provinsi}', [Admin\WilayahController::class, 'destroyProvinsi'])->name('wilayah.provinsi.destroy');
     Route::post('/wilayah/kota', [Admin\WilayahController::class, 'storeKota'])->name('wilayah.kota');
+    Route::put('/wilayah/kota/{kota}', [Admin\WilayahController::class, 'updateKota'])->name('wilayah.kota.update');
+    Route::delete('/wilayah/kota/{kota}', [Admin\WilayahController::class, 'destroyKota'])->name('wilayah.kota.destroy');
     Route::post('/wilayah/kecamatan', [Admin\WilayahController::class, 'storeKecamatan'])->name('wilayah.kecamatan');
+    Route::put('/wilayah/kecamatan/{kecamatan}', [Admin\WilayahController::class, 'updateKecamatan'])->name('wilayah.kecamatan.update');
+    Route::delete('/wilayah/kecamatan/{kecamatan}', [Admin\WilayahController::class, 'destroyKecamatan'])->name('wilayah.kecamatan.destroy');
 
     Route::get('/transaksi', [Admin\TransaksiController::class, 'index'])->name('transaksi.index');
     Route::get('/transaksi/{transaksi}', [Admin\TransaksiController::class, 'show'])->name('transaksi.show');
