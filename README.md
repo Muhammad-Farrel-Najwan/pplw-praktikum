@@ -23,7 +23,7 @@
 
 LocArena adalah platform booking lapangan olahraga yang mempertemukan **penyewa**, **pemilik venue**, dan **admin** dalam satu tempat. Penyewa bisa mencari venue, memilih slot jam, dan menyelesaikan pembayaran secara online. Pemilik venue mengelola lapangan, jadwal operasional, dan booking walk-in. Admin memantau pengguna, venue, transaksi, serta master data wilayah.
 
-> **Coba langsung:** [app-production-776dda5c.up.railway.app](https://app-production-776dda5c.up.railway.app)
+> **Coba langsung:** [locarena.up.railway.app](https://locarena.up.railway.app)
 >
 > Akun demo tersedia di bagian [Akun Demo](#akun-demo).
 
