@@ -16,7 +16,19 @@
         </div>
 
         <div class="card card-body lg:col-span-2">
-            <h2 class="text-base font-bold text-ink-900">Daftar jenis lapangan</h2>
+            <div class="flex flex-wrap items-end justify-between gap-3">
+                <h2 class="text-base font-bold text-ink-900">Daftar jenis lapangan</h2>
+                <form method="GET" action="{{ route('admin.jenis.index') }}" class="flex items-end gap-2">
+                    <div>
+                        <label class="form-label" for="q">Cari nama</label>
+                        <input id="q" name="q" type="search" value="{{ $q }}" class="form-input py-1.5 text-sm" placeholder="Contoh: futsal">
+                    </div>
+                    <button type="submit" class="btn-secondary py-1.5 text-xs">Cari</button>
+                    @if ($q !== '')
+                        <a href="{{ route('admin.jenis.index') }}" class="py-1.5 text-xs font-semibold text-ink-500">Reset</a>
+                    @endif
+                </form>
+            </div>
             <div class="mt-4 space-y-2">
                 @forelse ($jenis as $item)
                     <div class="flex items-center gap-2 rounded-xl border border-ink-200 p-2">
@@ -32,9 +44,10 @@
                         </form>
                     </div>
                 @empty
-                    <p class="text-sm text-ink-500">Belum ada jenis lapangan.</p>
+                    <p class="text-sm text-ink-500">Belum ada jenis lapangan{{ $q !== '' ? ' yang cocok dengan "'.$q.'"' : '' }}.</p>
                 @endforelse
             </div>
+            <div class="mt-4">{{ $jenis->links() }}</div>
         </div>
     </div>
 @endsection

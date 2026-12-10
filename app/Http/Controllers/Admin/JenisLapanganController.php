@@ -12,11 +12,18 @@ use Illuminate\View\View;
 
 class JenisLapanganController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $jenis = JenisLapangan::query()->withCount('lapangan')->orderBy('nama')->get();
+        $q = trim((string) $request->query('q', ''));
 
-        return view('admin.jenis-lapangan.index', ['jenis' => $jenis]);
+        $jenis = JenisLapangan::query()
+            ->withCount('lapangan')
+            ->when($q !== '', fn ($query) => $query->whereLike('nama', '%'.$q.'%'))
+            ->orderBy('nama')
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('admin.jenis-lapangan.index', ['jenis' => $jenis, 'q' => $q]);
     }
 
     public function store(Request $request): RedirectResponse
