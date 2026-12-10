@@ -144,7 +144,7 @@ journey
 | Database | PostgreSQL 15+ (disarankan 18) |
 | Penyimpanan | Laravel Filesystem (disk `public`) |
 | Autentikasi | Session · middleware custom `cek.login`, `cek.role`, `isLogin` |
-| Pengujian | PHPUnit 12 · 60 feature test + 12 unit test |
+| Pengujian | PHPUnit 12 · 62 feature test + 12 unit test |
 | Deployment | Docker (`Dockerfile` multi-stage + `docker-compose.yml`) · Railway |
 
 ### 1.5 Tampilan Aplikasi
@@ -165,7 +165,7 @@ journey
 | --- | --- | --- | --- | --- |
 | M. Ali Abdul Rahman Firdaus | 434251077 | Anggota 1 — Backend & Auth | **M1 — Jenis Lapangan**; **T1 — Booking Online**, **T2 — Pembayaran** | Pengelolaan repository dan branch, autentikasi (login/register/logout), RBAC (`roles`, `cek.login`, `cek.role`, `isLogin`), seeder akun, CRUD jenis lapangan, layanan booking online, layanan pembayaran |
 | Muchammad Robeth Akhyaar | 434251081 | Anggota 2 — Frontend & Owner Module | **M2 — Venue & Lapangan**; **T3 — Booking Manual**, **T4 — Rating** | Layout Blade (`layouts/*`), halaman Guest/User, dashboard setiap role, CRUD venue/lapangan/foto, jadwal operasional, booking manual walk-in, halaman dan filter rating |
-| Muhammad Farrel Najwan | 434251078 | Anggota 3 — QA & Documentation | **M3 — Wilayah**; **T5 — Laporan & Rekap** | Pengujian otomatis (60 feature test + 12 unit test), README dan ERD, Docker (`Dockerfile` + `docker-compose.yml`), master wilayah (CRUD + pencarian + pagination), halaman laporan Query Builder, dashboard/rekap agregat |
+| Muhammad Farrel Najwan | 434251078 | Anggota 3 — QA & Documentation | **M3 — Wilayah**; **T5 — Laporan & Rekap** | Pengujian otomatis (62 feature test + 12 unit test), README dan ERD, Docker (`Dockerfile` + `docker-compose.yml`), master wilayah (CRUD + pencarian + pagination), halaman laporan Query Builder, dashboard/rekap agregat |
 
 Pembagian di atas mengikuti brief kelompok. **M1–M3** adalah tiga modul master; satu modul dapat terdiri atas beberapa tabel relasi. **M2** mencakup `venue`, `lapangan`, `foto_venue`, dan `jadwal_operasional`; **M3** mencakup `provinsi`, `kota`, dan `kecamatan`.
 
@@ -471,7 +471,7 @@ flowchart LR
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **M1** | Jenis Lapangan | `jenis_lapangan` | Kategori cabang olahraga | `JenisLapangan hasMany Lapangan` | Pencarian nama (`q`, `whereLike`) | `paginate(10)` + `withQueryString()` | Ditolak jika sudah dipakai `lapangan` |
 | **M2** | Venue & Lapangan | `venue`, `lapangan`, `foto_venue`, `jadwal_operasional` | Mengelola venue, lapangan, foto, dan jam operasional | `Venue belongsTo Users/Kecamatan`, `hasMany Lapangan/Jadwal/Foto`; `Lapangan belongsTo Venue/JenisLapangan`, `hasMany Transaksi/Rating`; `FotoVenue belongsTo Venue`; `JadwalOperasional belongsTo Venue` | Pencarian venue (nama/alamat/pemilik) dan lapangan (nama lapangan/venue) | `paginate(9)` venue owner, `paginate(10)` lapangan, `paginate(15)` venue admin | Venue/lapangan ditolak jika sudah memiliki transaksi; foto ikut dihapus dari storage |
-| **M3** | Wilayah | `provinsi`, `kota`, `kecamatan` | Referensi lokasi venue dan filter publik | `Provinsi hasMany Kota`; `Kota belongsTo Provinsi`, `hasMany Kecamatan`; `Kecamatan belongsTo Kota`, `hasMany Venue` | Pencarian provinsi/kota/kecamatan (`q`) | 12 provinsi, 12 kota, 15 kecamatan per halaman | Ditolak jika masih punya anak atau dipakai `venue`; FK cascade/restrict |
+| **M3** | Wilayah | `provinsi`, `kota`, `kecamatan` | Referensi lokasi venue dan filter publik | `Provinsi hasMany Kota`; `Kota belongsTo Provinsi`, `hasMany Kecamatan`; `Kecamatan belongsTo Kota`, `hasMany Venue` | Pencarian `q` + filter `provinsi_id`/`kota_id` | 12 provinsi, 12 kota, 15 kecamatan per halaman | Ditolak jika masih punya anak atau dipakai `venue`; FK cascade/restrict |
 
 #### M1 — Jenis Lapangan
 
@@ -498,6 +498,7 @@ flowchart LR
 - **Validasi:** nama provinsi unik; kota unik per provinsi; kecamatan unik per kota. Duplikat ditolak dengan pesan error.
 - **Ubah/hapus:** rename memakai validasi unik per induk. Hapus ditolak jika masih punya anak (kota/kecamatan) atau dipakai `venue`, sehingga referensi tidak putus.
 - **Pencarian & pagination:** input `q` mencocokkan nama provinsi, kota, dan kecamatan; setiap tabel punya paginator sendiri (`provinsi_page`, `kota_page`, `kecamatan_page`) agar tidak saling menimpa.
+- **Filter bertingkat:** `provinsi_id` menyempitkan tabel kota **dan** kecamatan sekaligus; `kota_id` menyempitkan tabel kecamatan. Dropdown "Tambah kecamatan" hanya memuat kota dari provinsi terpilih, sehingga tidak lagi menampilkan 514 opsi sekaligus.
 
 `roles` adalah master pendukung RBAC (3 baris: `admin`, `pemilik`, `user`) dan `users` adalah data akun. Keduanya tidak dihitung sebagai M1–M3, tetapi tetap digambarkan di ERD dan dipakai pada matriks hak akses.
 
@@ -858,7 +859,7 @@ Khusus unit test:
 php artisan test --testsuite=Unit
 ```
 
-Repositori memiliki 60 feature test dan 12 unit test. Unit test di `tests/Unit` menguji label status/badge transaksi serta fallback role pengguna. Seluruh suite sudah diverifikasi dengan `php artisan test`: **72 test, 354 assertion, semuanya lulus** pada 10 Desember 2026.
+Repositori memiliki 62 feature test dan 12 unit test. Unit test di `tests/Unit` menguji label status/badge transaksi serta fallback role pengguna. Seluruh suite sudah diverifikasi dengan `php artisan test`: **74 test, 364 assertion, semuanya lulus** pada 10 Desember 2026.
 
 ### 6.7 Docker
 
@@ -1019,7 +1020,7 @@ Aplikasi dan scheduler dapat berjalan sebagai dua proses terpisah. Scheduler men
 │   ├── web.php                    # Route publik, user, owner, admin
 │   └── console.php                # Scheduled tasks
 ├── tests/
-│   ├── Feature/                   # 60 feature test
+│   ├── Feature/                   # 62 feature test
 │   └── Unit/                      # 12 unit test label model
 ├── docker-compose.yml             # Aplikasi + PostgreSQL
 ├── Dockerfile                     # Image produksi multi-stage
@@ -1055,9 +1056,9 @@ Test yang tersedia:
 | `PencarianMasterTest` | Pencarian jenis lapangan, venue admin, venue owner, dan lapangan owner |
 | `LaporanRekapTest` | Halaman laporan admin, ketepatan ringkasan, rekap per venue, akses pemilik ditolak |
 | `ResetPasswordTest` | Halaman lupa password, pengiriman tautan, token valid/palsu, perubahan password |
-| `WilayahCrudTest` | Pencarian wilayah, rename provinsi/kota, proteksi hapus relasi |
+| `WilayahCrudTest` | Pencarian wilayah, filter provinsi/kota, rename provinsi/kota, proteksi hapus relasi |
 
-Seluruh suite sudah diverifikasi pada 10 Desember 2026: `php artisan test` menghasilkan **72 test lulus dengan 354 assertion**. Feature test mencakup autentikasi, halaman publik/user/owner/admin, booking online, booking manual, pembayaran, rating, foto, seeder, pencarian master, laporan Query Builder, reset password, dan CRUD wilayah. Unit test mencakup label status/badge transaksi serta fallback nama role pengguna.
+Seluruh suite sudah diverifikasi pada 10 Desember 2026: `php artisan test` menghasilkan **74 test lulus dengan 364 assertion**. Feature test mencakup autentikasi, halaman publik/user/owner/admin, booking online, booking manual, pembayaran, rating, foto, seeder, pencarian master, laporan Query Builder, reset password, dan CRUD wilayah. Unit test mencakup label status/badge transaksi serta fallback nama role pengguna.
 
 ---
 
@@ -1130,7 +1131,7 @@ Semua kebutuhan UAS yang sebelumnya ditandai sebagai tugas manual sudah diimplem
 
 ### Ringkasan Kondisi Saat Ini
 
-- **Sudah ada:** live demo, autentikasi session, RBAC 3 role, CRUD jenis lapangan, CRUD venue/lapangan/foto, jadwal operasional, CRUD wilayah, booking online, pembayaran, booking manual, rating, dashboard agregat, laporan Query Builder, reset password, scheduler, 60 feature test, 12 unit test (72 test lulus), `Dockerfile`, dan `docker-compose.yml`.
+- **Sudah ada:** live demo, autentikasi session, RBAC 3 role, CRUD jenis lapangan, CRUD venue/lapangan/foto, jadwal operasional, CRUD wilayah, booking online, pembayaran, booking manual, rating, dashboard agregat, laporan Query Builder, reset password, scheduler, 62 feature test, 12 unit test (74 test lulus), `Dockerfile`, dan `docker-compose.yml`.
 - **Catatan teknis:** pembayaran T2 dan pembatalan transaksi belum dibungkus `DB::transaction`, sehingga belum atomik jika terjadi kegagalan di tengah proses. Perilaku ini didokumentasikan pada bagian 5.6 dan tidak memengaruhi hasil pengujian.
 - **Mail:** `.env.example` memakai `MAIL_MAILER=log`, jadi tautan reset password tertulis di `storage/logs/laravel.log`. Untuk produksi, ganti ke SMTP agar email benar-benar terkirim.
 
