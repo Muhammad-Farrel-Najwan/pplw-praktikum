@@ -11,12 +11,10 @@
     <a href="https://github.com/Muhammad-Farrel-Najwan/pplw-praktikum">
       <img src="https://img.shields.io/badge/GitHub-pplw--praktikum-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
     </a>
-    <img src="https://img.shields.io/badge/UAS-PPLW-059669?style=for-the-badge" alt="UAS PPLW">
     <img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel 13">
     <img src="https://img.shields.io/badge/PHP-8.4-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.4">
     <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4">
     <img src="https://img.shields.io/badge/PostgreSQL-18-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL 18">
-    <img src="https://img.shields.io/badge/PHPUnit-12-3b82f6?style=for-the-badge&logo=phpunit&logoColor=white" alt="PHPUnit 12">
     <img src="https://img.shields.io/badge/Docker-ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
   </p>
 </div>
@@ -32,11 +30,8 @@
 - [5. Daftar Data Master dan Transaksi](#5-daftar-data-master-dan-transaksi)
 - [6. Cara Instalasi dan Menjalankan Aplikasi](#6-cara-instalasi-dan-menjalankan-aplikasi)
 - [7. Daftar Akun Seeder](#7-daftar-akun-seeder)
-- [Lampiran A: Arsitektur](#lampiran-a-arsitektur)
-- [Lampiran B: Struktur Proyek](#lampiran-b-struktur-proyek)
-- [Lampiran C: Pengujian](#lampiran-c-pengujian)
-- [Lampiran D: Deployment](#lampiran-d-deployment)
-- [Lampiran E: Catatan Implementasi](#lampiran-e-catatan-implementasi)
+- [Lampiran 1: Arsitektur](#lampiran-1-arsitektur)
+- [Lampiran 2: Deployment](#lampiran-2-deployment)
 
 ---
 
@@ -731,7 +726,7 @@ Catatan seeder:
 
 ---
 
-## Lampiran 1 : Arsitektur
+## Lampiran 1: Arsitektur
 
 ```mermaid
 flowchart LR
@@ -747,7 +742,7 @@ Aplikasi dan scheduler dapat berjalan sebagai dua proses terpisah. Scheduler men
 
 ---
 
-## Lampiran 2 : Deployment
+## Lampiran 2: Deployment
 
 `Dockerfile` memakai dua stage:
 
