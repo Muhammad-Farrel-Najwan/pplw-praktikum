@@ -89,7 +89,7 @@ LocArena punya tiga peran login dengan akses yang berbeda:
 #### Untuk Guest
 
 - Melihat beranda, katalog venue, detail venue, dan halaman rating publik.
-- Mencari venue berdasarkan provinsi, kota, kecamatan, jenis lapangan, dan harga maksimum per jam.
+- Mencari venue berdasarkan provinsi, kota, kecamatan, jenis lapangan, dan harga maksimum per jam. Filter lokasi bertingkat: provinsi → kota → kecamatan, dan daftar kecamatan baru dimuat setelah kota dipilih.
 - Mengecek ketersediaan slot per jam sebelum mendaftar atau login.
 - Mendaftar sebagai penyewa atau pemilik venue.
 
@@ -144,7 +144,7 @@ journey
 | Database | PostgreSQL 15+ (disarankan 18) |
 | Penyimpanan | Laravel Filesystem (disk `public`) |
 | Autentikasi | Session · middleware custom `cek.login`, `cek.role`, `isLogin` |
-| Pengujian | PHPUnit 12 · 62 feature test + 12 unit test |
+| Pengujian | PHPUnit 12 · 65 feature test + 12 unit test |
 | Deployment | Docker (`Dockerfile` multi-stage + `docker-compose.yml`) · Railway |
 
 ### 1.5 Tampilan Aplikasi
@@ -165,7 +165,7 @@ journey
 | --- | --- | --- | --- | --- |
 | M. Ali Abdul Rahman Firdaus | 434251077 | Anggota 1 — Backend & Auth | **M1 — Jenis Lapangan**; **T1 — Booking Online**, **T2 — Pembayaran** | Pengelolaan repository dan branch, autentikasi (login/register/logout), RBAC (`roles`, `cek.login`, `cek.role`, `isLogin`), seeder akun, CRUD jenis lapangan, layanan booking online, layanan pembayaran |
 | Muchammad Robeth Akhyaar | 434251081 | Anggota 2 — Frontend & Owner Module | **M2 — Venue & Lapangan**; **T3 — Booking Manual**, **T4 — Rating** | Layout Blade (`layouts/*`), halaman Guest/User, dashboard setiap role, CRUD venue/lapangan/foto, jadwal operasional, booking manual walk-in, halaman dan filter rating |
-| Muhammad Farrel Najwan | 434251078 | Anggota 3 — QA & Documentation | **M3 — Wilayah**; **T5 — Laporan & Rekap** | Pengujian otomatis (62 feature test + 12 unit test), README dan ERD, Docker (`Dockerfile` + `docker-compose.yml`), master wilayah (CRUD + pencarian + pagination), halaman laporan Query Builder, dashboard/rekap agregat |
+| Muhammad Farrel Najwan | 434251078 | Anggota 3 — QA & Documentation | **M3 — Wilayah**; **T5 — Laporan & Rekap** | Pengujian otomatis (65 feature test + 12 unit test), README dan ERD, Docker (`Dockerfile` + `docker-compose.yml`), master wilayah (CRUD + pencarian + pagination), halaman laporan Query Builder, dashboard/rekap agregat |
 
 Pembagian di atas mengikuti brief kelompok. **M1–M3** adalah tiga modul master; satu modul dapat terdiri atas beberapa tabel relasi. **M2** mencakup `venue`, `lapangan`, `foto_venue`, dan `jadwal_operasional`; **M3** mencakup `provinsi`, `kota`, dan `kecamatan`.
 
@@ -859,7 +859,7 @@ Khusus unit test:
 php artisan test --testsuite=Unit
 ```
 
-Repositori memiliki 62 feature test dan 12 unit test. Unit test di `tests/Unit` menguji label status/badge transaksi serta fallback role pengguna. Seluruh suite sudah diverifikasi dengan `php artisan test`: **74 test, 364 assertion, semuanya lulus** pada 10 Desember 2026.
+Repositori memiliki 65 feature test dan 12 unit test. Unit test di `tests/Unit` menguji label status/badge transaksi serta fallback role pengguna. Seluruh suite sudah diverifikasi dengan `php artisan test`: **77 test, 375 assertion, semuanya lulus** pada 10 Desember 2026.
 
 ### 6.7 Docker
 
@@ -1020,7 +1020,7 @@ Aplikasi dan scheduler dapat berjalan sebagai dua proses terpisah. Scheduler men
 │   ├── web.php                    # Route publik, user, owner, admin
 │   └── console.php                # Scheduled tasks
 ├── tests/
-│   ├── Feature/                   # 62 feature test
+│   ├── Feature/                   # 65 feature test
 │   └── Unit/                      # 12 unit test label model
 ├── docker-compose.yml             # Aplikasi + PostgreSQL
 ├── Dockerfile                     # Image produksi multi-stage
@@ -1057,8 +1057,9 @@ Test yang tersedia:
 | `LaporanRekapTest` | Halaman laporan admin, ketepatan ringkasan, rekap per venue, akses pemilik ditolak |
 | `ResetPasswordTest` | Halaman lupa password, pengiriman tautan, token valid/palsu, perubahan password |
 | `WilayahCrudTest` | Pencarian wilayah, filter provinsi/kota, rename provinsi/kota, proteksi hapus relasi |
+| `PencarianVenueTest` | Kecamatan tidak dimuat tanpa kota, filter kota memuat kecamatan kota itu, filter kecamatan tanpa kota tetap berfungsi |
 
-Seluruh suite sudah diverifikasi pada 10 Desember 2026: `php artisan test` menghasilkan **74 test lulus dengan 364 assertion**. Feature test mencakup autentikasi, halaman publik/user/owner/admin, booking online, booking manual, pembayaran, rating, foto, seeder, pencarian master, laporan Query Builder, reset password, dan CRUD wilayah. Unit test mencakup label status/badge transaksi serta fallback nama role pengguna.
+Seluruh suite sudah diverifikasi pada 10 Desember 2026: `php artisan test` menghasilkan **77 test lulus dengan 375 assertion**. Feature test mencakup autentikasi, halaman publik/user/owner/admin, booking online, booking manual, pembayaran, rating, foto, seeder, pencarian master, pencarian venue bertingkat, laporan Query Builder, reset password, dan CRUD wilayah. Unit test mencakup label status/badge transaksi serta fallback nama role pengguna.
 
 ---
 
@@ -1131,7 +1132,7 @@ Semua kebutuhan UAS yang sebelumnya ditandai sebagai tugas manual sudah diimplem
 
 ### Ringkasan Kondisi Saat Ini
 
-- **Sudah ada:** live demo, autentikasi session, RBAC 3 role, CRUD jenis lapangan, CRUD venue/lapangan/foto, jadwal operasional, CRUD wilayah, booking online, pembayaran, booking manual, rating, dashboard agregat, laporan Query Builder, reset password, scheduler, 62 feature test, 12 unit test (74 test lulus), `Dockerfile`, dan `docker-compose.yml`.
+- **Sudah ada:** live demo, autentikasi session, RBAC 3 role, CRUD jenis lapangan, CRUD venue/lapangan/foto, jadwal operasional, CRUD wilayah, booking online, pembayaran, booking manual, rating, dashboard agregat, laporan Query Builder, reset password, scheduler, 65 feature test, 12 unit test (77 test lulus), `Dockerfile`, dan `docker-compose.yml`.
 - **Catatan teknis:** pembayaran T2 dan pembatalan transaksi belum dibungkus `DB::transaction`, sehingga belum atomik jika terjadi kegagalan di tengah proses. Perilaku ini didokumentasikan pada bagian 5.6 dan tidak memengaruhi hasil pengujian.
 - **Mail:** `.env.example` memakai `MAIL_MAILER=log`, jadi tautan reset password tertulis di `storage/logs/laravel.log`. Untuk produksi, ganti ke SMTP agar email benar-benar terkirim.
 
