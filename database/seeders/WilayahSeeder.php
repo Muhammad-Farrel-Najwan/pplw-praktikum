@@ -18,7 +18,7 @@ class WilayahSeeder extends Seeder
         $prov = $kota = $kec = [];
 
         $h = fopen($file, 'r');
-        while (($r = fgetcsv($h)) !== false) {
+        while (($r = fgetcsv($h, 0, ',', '"', '\\')) !== false) {
             [$kode, $nama] = $r;
             $lvl = substr_count($kode, '.') + 1;
             if ($lvl === 1) {
@@ -39,9 +39,27 @@ class WilayahSeeder extends Seeder
             DB::table('provinsi')->insertOrIgnore($rows);
             $provId = DB::table('provinsi')->pluck('id', 'nama');
 
+            // Kota/kabupaten yang sudah ada dicocokkan berdasarkan nama, lalu
+            // dipindahkan ke provinsi yang benar bila kode wilayahnya berubah
+            // (mis. pemekaran provinsi Papua).
+            $existingKota = DB::table('kota')->get(['id', 'nama', 'provinsi_id'])->keyBy('nama');
             $rows = [];
             foreach ($kota as $kode => $nama) {
-                $rows[] = ['provinsi_id' => $provId[$prov[explode('.', $kode)[0]]], 'nama' => $nama, 'created_at' => $now, 'updated_at' => $now];
+                $provinsiId = $provId[$prov[explode('.', $kode)[0]]];
+                $current = $existingKota->get($nama);
+
+                if ($current) {
+                    if ((int) $current->provinsi_id !== (int) $provinsiId) {
+                        DB::table('kota')->where('id', $current->id)->update([
+                            'provinsi_id' => $provinsiId,
+                            'updated_at' => $now,
+                        ]);
+                    }
+
+                    continue;
+                }
+
+                $rows[] = ['provinsi_id' => $provinsiId, 'nama' => $nama, 'created_at' => $now, 'updated_at' => $now];
             }
             foreach (array_chunk($rows, 500) as $c) {
                 DB::table('kota')->insertOrIgnore($c);

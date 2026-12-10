@@ -44,18 +44,17 @@ class DatabaseSeeder extends Seeder
         $user2 = $this->buatUser($roleUser->id, 'Dewi Customer', 'user2@locarena.test', '081300000002');
         $user3 = $this->buatUser($roleUser->id, 'Rizky Customer', 'user3@locarena.test', '081300000003');
 
-        $jabar = Provinsi::create(['nama' => 'Jawa Barat']);
-        $jakarta = Provinsi::create(['nama' => 'DKI Jakarta']);
-        $jateng = Provinsi::create(['nama' => 'Jawa Tengah']);
+        $jabar = Provinsi::query()->where('nama', 'Jawa Barat')->firstOrFail();
+        $jakarta = Provinsi::query()->where('nama', 'DKI Jakarta')->firstOrFail();
+        $jateng = Provinsi::query()->where('nama', 'Jawa Tengah')->firstOrFail();
 
-        $bandung = Kota::create(['provinsi_id' => $jabar->id, 'nama' => 'Kota Bandung']);
-        $jaksel = Kota::create(['provinsi_id' => $jakarta->id, 'nama' => 'Jakarta Selatan']);
-        $semarang = Kota::create(['provinsi_id' => $jateng->id, 'nama' => 'Kota Semarang']);
+        $bandung = Kota::query()->where('provinsi_id', $jabar->id)->where('nama', 'Kota Bandung')->firstOrFail();
+        $jaksel = Kota::query()->where('provinsi_id', $jakarta->id)->where('nama', 'Jakarta Selatan')->firstOrFail();
+        $semarang = Kota::query()->where('provinsi_id', $jateng->id)->where('nama', 'Kota Semarang')->firstOrFail();
 
-        $coblong = Kecamatan::create(['kota_id' => $bandung->id, 'nama' => 'Coblong']);
-        $dago = Kecamatan::create(['kota_id' => $bandung->id, 'nama' => 'Dago']);
-        $kebayoran = Kecamatan::create(['kota_id' => $jaksel->id, 'nama' => 'Kebayoran Baru']);
-        $semarangTengah = Kecamatan::create(['kota_id' => $semarang->id, 'nama' => 'Semarang Tengah']);
+        $coblong = Kecamatan::query()->where('kota_id', $bandung->id)->where('nama', 'Coblong')->firstOrFail();
+        $kebayoran = Kecamatan::query()->where('kota_id', $jaksel->id)->where('nama', 'Kebayoran Baru')->firstOrFail();
+        $semarangTengah = Kecamatan::query()->where('kota_id', $semarang->id)->where('nama', 'Semarang Tengah')->firstOrFail();
 
         $futsal = JenisLapangan::create(['nama' => 'Futsal']);
         $badminton = JenisLapangan::create(['nama' => 'Badminton']);
@@ -74,7 +73,7 @@ class DatabaseSeeder extends Seeder
 
         $venue2 = Venue::create([
             'owner_id' => $pemilik->id,
-            'kecamatan_id' => $dago->id,
+            'kecamatan_id' => $coblong->id,
             'nama' => 'Dago Court',
             'alamat' => 'Jl. Dago Atas No. 12, Bandung',
             'deskripsi' => 'Lapangan basket dan tenis dengan suasana sejuk.',
