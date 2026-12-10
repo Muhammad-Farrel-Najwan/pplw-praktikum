@@ -32,6 +32,41 @@ class WilayahCrudTest extends TestCase
         $response->assertSee('Coblong');
     }
 
+    public function test_filter_provinsi_menyempitkan_kota_dan_kecamatan(): void
+    {
+        $jabar = Provinsi::query()->where('nama', 'Jawa Barat')->firstOrFail();
+
+        $response = $this->get('/admin/wilayah?provinsi_id='.$jabar->id);
+
+        $response->assertOk();
+
+        $harapanKota = Kota::query()->where('provinsi_id', $jabar->id)->count();
+        $harapanKecamatan = Kecamatan::query()
+            ->whereHas('kota', fn ($query) => $query->where('provinsi_id', $jabar->id))
+            ->count();
+
+        $this->assertSame($harapanKota, $response->viewData('kota')->total());
+        $this->assertSame($harapanKecamatan, $response->viewData('kecamatan')->total());
+        $this->assertLessThan(Kota::query()->count(), $harapanKota);
+        $response->assertDontSee('Jakarta Selatan');
+    }
+
+    public function test_filter_kota_menyempitkan_kecamatan(): void
+    {
+        $bandung = Kota::query()->where('nama', 'Kota Bandung')->firstOrFail();
+
+        $response = $this->get('/admin/wilayah?kota_id='.$bandung->id);
+
+        $response->assertOk();
+
+        $harapan = Kecamatan::query()->where('kota_id', $bandung->id)->count();
+
+        $this->assertSame($harapan, $response->viewData('kecamatan')->total());
+        $this->assertLessThan(Kecamatan::query()->count(), $harapan);
+        $this->assertSame($bandung->provinsi_id, $response->viewData('provinsiId'));
+        $response->assertDontSee('Kebayoran Baru');
+    }
+
     public function test_admin_bisa_mengubah_nama_provinsi(): void
     {
         $provinsi = Provinsi::query()->where('nama', 'Jawa Barat')->firstOrFail();
