@@ -36,7 +36,7 @@
 - [Lampiran B: Struktur Proyek](#lampiran-b-struktur-proyek)
 - [Lampiran C: Pengujian](#lampiran-c-pengujian)
 - [Lampiran D: Deployment](#lampiran-d-deployment)
-- [Lampiran E: Catatan dan ISI MANUAL](#lampiran-e-catatan-dan-isi-manual)
+- [Lampiran E: Catatan Implementasi](#lampiran-e-catatan-implementasi)
 
 ---
 
@@ -144,7 +144,7 @@ journey
 | Database | PostgreSQL 15+ (disarankan 18) |
 | Penyimpanan | Laravel Filesystem (disk `public`) |
 | Autentikasi | Session · middleware custom `cek.login`, `cek.role`, `isLogin` |
-| Pengujian | PHPUnit 12 · 42 feature test + 12 unit test |
+| Pengujian | PHPUnit 12 · 60 feature test + 12 unit test |
 | Deployment | Docker (`Dockerfile` multi-stage + `docker-compose.yml`) · Railway |
 
 ### 1.5 Tampilan Aplikasi
@@ -165,7 +165,7 @@ journey
 | --- | --- | --- | --- | --- |
 | M. Ali Abdul Rahman Firdaus | 434251077 | Anggota 1 — Backend & Auth | **M1 — Jenis Lapangan**; **T1 — Booking Online**, **T2 — Pembayaran** | Pengelolaan repository dan branch, autentikasi (login/register/logout), RBAC (`roles`, `cek.login`, `cek.role`, `isLogin`), seeder akun, CRUD jenis lapangan, layanan booking online, layanan pembayaran |
 | Muchammad Robeth Akhyaar | 434251081 | Anggota 2 — Frontend & Owner Module | **M2 — Venue & Lapangan**; **T3 — Booking Manual**, **T4 — Rating** | Layout Blade (`layouts/*`), halaman Guest/User, dashboard setiap role, CRUD venue/lapangan/foto, jadwal operasional, booking manual walk-in, halaman dan filter rating |
-| Muhammad Farrel Najwan | 434251078 | Anggota 3 — QA & Documentation | **M3 — Wilayah**; **T5 — Laporan & Rekap** | Pengujian otomatis (42 feature test + 12 unit test), README dan ERD, Docker (`Dockerfile` + `docker-compose.yml`), master wilayah, dashboard/rekap agregat, dokumentasi Query Builder dan daftar `[ISI MANUAL]` |
+| Muhammad Farrel Najwan | 434251078 | Anggota 3 — QA & Documentation | **M3 — Wilayah**; **T5 — Laporan & Rekap** | Pengujian otomatis (60 feature test + 12 unit test), README dan ERD, Docker (`Dockerfile` + `docker-compose.yml`), master wilayah (CRUD + pencarian + pagination), halaman laporan Query Builder, dashboard/rekap agregat |
 
 Pembagian di atas mengikuti brief kelompok. **M1–M3** adalah tiga modul master; satu modul dapat terdiri atas beberapa tabel relasi. **M2** mencakup `venue`, `lapangan`, `foto_venue`, dan `jadwal_operasional`; **M3** mencakup `provinsi`, `kota`, dan `kecamatan`.
 
@@ -387,7 +387,7 @@ erDiagram
 | `kota.provinsi_id` → `provinsi.id` | `cascadeOnDelete` |
 | `kecamatan.kota_id` → `kota.id` | `cascadeOnDelete` |
 
-`transaksi.user_id` boleh `NULL` karena booking manual/walk-in tidak terhubung ke akun penyewa. `password_reset_tokens` sudah ada di migration, tetapi route reset password belum terdaftar di `routes/web.php` — lihat `[ISI MANUAL]` di Lampiran E.
+`transaksi.user_id` boleh `NULL` karena booking manual/walk-in tidak terhubung ke akun penyewa. Tabel `password_reset_tokens` dipakai oleh alur lupa password: `GET/POST /lupa-password` dan `GET /reset-password/{token}` + `POST /reset-password` yang ditangani `PasswordResetController`.
 
 ---
 
@@ -417,6 +417,7 @@ erDiagram
 | T4 — Rating | R (halaman publik) | CR (miliknya) | R (miliknya) |
 | T5 — Laporan & Rekap | - | - | R (miliknya) |
 | Katalog & detail venue publik | R | R | - (dialihkan ke dashboard) |
+| Lupa password | CR (form + reset lewat tautan email) | - | - |
 | Profil & kata sandi | - | RU (miliknya) | RU (miliknya) |
 
 ### 4.3 Matriks Tambahan (Role 3 — Admin)
@@ -425,12 +426,12 @@ erDiagram
 | --- | :---: |
 | M1 — Jenis Lapangan | CRUD |
 | M2 — Venue & Lapangan | R (semua) + U (status venue) |
-| M3 — Wilayah | CR (create + read; belum ada update/delete) |
+| M3 — Wilayah | CRUD (create, read, update, delete dengan proteksi relasi) |
 | T1 — Booking Online | R (semua) |
 | T2 — Pembayaran | R (semua) |
 | T3 — Booking Manual | R (semua) |
 | T4 — Rating | R (semua) |
-| T5 — Laporan & Rekap | R (semua) |
+| T5 — Laporan & Rekap | R (semua) + halaman laporan Query Builder |
 | Manajemen pengguna & role | R + U (role) |
 | Monitoring venue | R + U (status) |
 | Monitoring pembayaran & rating | R (semua) |
@@ -444,9 +445,10 @@ erDiagram
 | Publik | `/`, `/venue`, `/venue/{venue}`, `/venue/{venue}/ketersediaan`, `/syarat` | `isLogin` | Guest dan User boleh; Admin/Pemilik dialihkan ke dashboard masing-masing |
 | Rating publik | `/venue/{venue}/rating` | — | Guest dan User boleh; controller mengalihkan Admin/Pemilik ke halaman rating mereka |
 | Autentikasi | `/login`, `/register` | — | Tidak memakai middleware |
+| Reset password | `/lupa-password`, `/reset-password/{token}` | — | Guest; token disimpan di `password_reset_tokens`, tautan dikirim lewat mail |
 | User | `/dashboard`, `/transaksi`, `/transaksi/{transaksi}/bayar`, `/profil` | `cek.login` | Kepemilikan transaksi dicek di controller (`abort_unless`) |
 | Owner | `/owner/*` | `cek.login`, `cek.role:pemilik` | Hanya role `pemilik` |
-| Admin | `/admin/*` | `cek.login`, `cek.role:admin` | Hanya role `admin` |
+| Admin | `/admin/*` termasuk `/admin/laporan` | `cek.login`, `cek.role:admin` | Hanya role `admin` |
 
 Kode nyata memiliki **tiga role login** (`admin`, `pemilik`, `user`). Karena template UAS hanya menyediakan kolom `Guest`, `Role 1`, dan `Role 2`, tabel utama di atas memakai format tiga kolom, lalu akses Admin diletakkan pada tabel 4.3 agar tidak ada informasi yang hilang.
 
@@ -467,17 +469,17 @@ flowchart LR
 
 | Kode | Modul | Tabel utama | Fungsi | Relasi Eloquent | Pencarian | Pagination | Penanganan hapus |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **M1** | Jenis Lapangan | `jenis_lapangan` | Kategori cabang olahraga | `JenisLapangan hasMany Lapangan` | Belum ada | Belum ada | Ditolak jika sudah dipakai `lapangan` |
-| **M2** | Venue & Lapangan | `venue`, `lapangan`, `foto_venue`, `jadwal_operasional` | Mengelola venue, lapangan, foto, dan jam operasional | `Venue belongsTo Users/Kecamatan`, `hasMany Lapangan/Jadwal/Foto`; `Lapangan belongsTo Venue/JenisLapangan`, `hasMany Transaksi/Rating`; `FotoVenue belongsTo Venue`; `JadwalOperasional belongsTo Venue` | Filter venue pada daftar lapangan; belum ada pencarian teks | Belum ada untuk master; daftar venue admin memakai `paginate(15)` | Venue/lapangan ditolak jika sudah memiliki transaksi; foto ikut dihapus dari storage |
-| **M3** | Wilayah | `provinsi`, `kota`, `kecamatan` | Referensi lokasi venue dan filter publik | `Provinsi hasMany Kota`; `Kota belongsTo Provinsi`, `hasMany Kecamatan`; `Kecamatan belongsTo Kota`, `hasMany Venue` | Belum ada | Belum ada | Tidak ada route hapus; FK cascade/restrict |
+| **M1** | Jenis Lapangan | `jenis_lapangan` | Kategori cabang olahraga | `JenisLapangan hasMany Lapangan` | Pencarian nama (`q`, `whereLike`) | `paginate(10)` + `withQueryString()` | Ditolak jika sudah dipakai `lapangan` |
+| **M2** | Venue & Lapangan | `venue`, `lapangan`, `foto_venue`, `jadwal_operasional` | Mengelola venue, lapangan, foto, dan jam operasional | `Venue belongsTo Users/Kecamatan`, `hasMany Lapangan/Jadwal/Foto`; `Lapangan belongsTo Venue/JenisLapangan`, `hasMany Transaksi/Rating`; `FotoVenue belongsTo Venue`; `JadwalOperasional belongsTo Venue` | Pencarian venue (nama/alamat/pemilik) dan lapangan (nama lapangan/venue) | `paginate(9)` venue owner, `paginate(10)` lapangan, `paginate(15)` venue admin | Venue/lapangan ditolak jika sudah memiliki transaksi; foto ikut dihapus dari storage |
+| **M3** | Wilayah | `provinsi`, `kota`, `kecamatan` | Referensi lokasi venue dan filter publik | `Provinsi hasMany Kota`; `Kota belongsTo Provinsi`, `hasMany Kecamatan`; `Kecamatan belongsTo Kota`, `hasMany Venue` | Pencarian provinsi/kota/kecamatan (`q`) | 12 provinsi, 12 kota, 15 kecamatan per halaman | Ditolak jika masih punya anak atau dipakai `venue`; FK cascade/restrict |
 
 #### M1 — Jenis Lapangan
 
 - **Route admin:** `GET /admin/jenis-lapangan`, `POST /admin/jenis-lapangan`, `PUT /admin/jenis-lapangan/{jenis}`, `DELETE /admin/jenis-lapangan/{jenis}`.
 - **Validasi:** `nama` wajib, maksimal 100 karakter, unik.
 - **Daftar:** memakai `withCount('lapangan')` dan diurutkan berdasarkan nama.
+- **Pencarian & pagination:** input `q` memakai `whereLike('nama', '%'.$q.'%')`; daftar memakai `paginate(10)` dan `withQueryString()` agar filter bertahan saat pindah halaman.
 - **Hapus:** `JenisLapanganController::destroy()` menolak penghapusan jika masih ada `Lapangan` yang memakai jenis tersebut; foreign key juga memakai `restrictOnDelete`.
-- **Gap:** belum ada pencarian teks dan pagination — `[ISI MANUAL: tambahkan pencarian/pagination M1 jika diwajibkan]`.
 
 #### M2 — Venue & Lapangan
 
@@ -487,15 +489,15 @@ flowchart LR
 - **Hapus venue:** ditolak jika salah satu lapangan di venue sudah memiliki transaksi. Jika aman, foto dihapus dari disk `public`, lalu venue dihapus dan relasi anak mengikuti cascade.
 - **Hapus lapangan:** ditolak jika lapangan sudah memiliki transaksi. Jika aman, foto lapangan dihapus dari storage.
 - **Admin:** hanya bisa melihat daftar/detail venue dan mengubah status `aktif`/`nonaktif`; tidak bisa membuat atau menghapus venue.
-- **Gap:** belum ada pencarian teks dan pagination pada daftar master — `[ISI MANUAL: tambahkan jika diwajibkan]`.
+- **Pencarian & pagination:** venue owner dicari lewat nama/alamat (`paginate(9)`), lapangan lewat nama lapangan atau nama venue (`paginate(10)`), venue admin lewat nama/alamat/nama pemilik (`paginate(15)`). Semua memakai `withQueryString()`.
 
 #### M3 — Wilayah
 
-- **Route admin:** `GET /admin/wilayah`, `POST /admin/wilayah/provinsi`, `POST /admin/wilayah/kota`, `POST /admin/wilayah/kecamatan`.
+- **Route admin:** `GET /admin/wilayah`, `POST /admin/wilayah/provinsi|kota|kecamatan`, `PUT /admin/wilayah/provinsi/{provinsi}|kota/{kota}|kecamatan/{kecamatan}`, `DELETE` dengan pola yang sama.
 - **Seeder:** `WilayahSeeder` membaca `database/data/wilayah.csv` (kode Kemendagri) dan mengisi seluruh provinsi, kota/kabupaten, serta kecamatan di Indonesia dengan `insertOrIgnore`.
 - **Validasi:** nama provinsi unik; kota unik per provinsi; kecamatan unik per kota. Duplikat ditolak dengan pesan error.
-- **Hapus/ubah:** belum ada route update/delete untuk wilayah; data sengaja dijadikan referensi yang stabil.
-- **Gap:** `[ISI MANUAL: tambahkan update/delete/pencarian/pagination M3 jika diwajibkan]`.
+- **Ubah/hapus:** rename memakai validasi unik per induk. Hapus ditolak jika masih punya anak (kota/kecamatan) atau dipakai `venue`, sehingga referensi tidak putus.
+- **Pencarian & pagination:** input `q` mencocokkan nama provinsi, kota, dan kecamatan; setiap tabel punya paginator sendiri (`provinsi_page`, `kota_page`, `kecamatan_page`) agar tidak saling menimpa.
 
 `roles` adalah master pendukung RBAC (3 baris: `admin`, `pemilik`, `user`) dan `users` adalah data akun. Keduanya tidak dihitung sebagai M1–M3, tetapi tetap digambarkan di ERD dan dipakai pada matriks hak akses.
 
@@ -532,7 +534,7 @@ flowchart LR
 | **T2** | Pembayaran | User (Role 1) | `pembayaran`, `transaksi` | `transaksi` | Membuat pembayaran penuh; status `lunas`; menghapus `kedaluwarsa_pada` |
 | **T3** | Booking Manual / Walk-in | Pemilik (Role 2) | `transaksi`, `detail_transaksi`, `pembayaran` | `lapangan`, `venue` | `user_id` NULL; status `pending` atau `lunas`; jika lunas membuat pembayaran tunai |
 | **T4** | Rating | User (Role 1) | `rating` | `transaksi`, `lapangan` | Satu rating per transaksi; hanya setelah `selesai` |
-| **T5** | Laporan & Rekap | Admin, Pemilik | `transaksi`, `pembayaran`, `rating`, `users`, `venue` | Semua data terkait | Read-only; agregat `count`/`sum`/`avg`; Query Builder `join/groupBy` belum ada |
+| **T5** | Laporan & Rekap | Admin, Pemilik | `transaksi`, `pembayaran`, `rating`, `users`, `venue` | Semua data terkait | Dashboard memakai agregat Eloquent; halaman laporan admin memakai Query Builder `join`, `groupBy`, `selectRaw` |
 
 #### Penanda khusus transaksi
 
@@ -589,7 +591,8 @@ flowchart LR
 - Dashboard Pemilik menampilkan jumlah venue, lapangan, transaksi, dan pendapatan dari transaksi `selesai` miliknya.
 - Halaman rating Pemilik menampilkan `count` dan `avg` rating untuk venue miliknya.
 - Halaman monitoring Admin/Pemilik memakai pagination dan eager loading.
-- **Gap:** belum ada halaman laporan yang memakai Query Builder `join`, `groupBy`, atau `selectRaw`. Agregat yang ada memakai Eloquent (`count`, `sum`, `avg`, `withCount`). Lihat `[ISI MANUAL: laporan Query Builder]` di Lampiran E.
+- **Halaman laporan admin** (`GET /admin/laporan`) memakai Query Builder, bukan Eloquent: `join` ke `transaksi`, `lapangan`, `venue`, `jenis_lapangan`; `groupBy` per venue/jenis/bulan; dan `selectRaw` untuk `COUNT`, `SUM`, `AVG`, serta `to_char(tanggal_main, 'YYYY-MM')`.
+- Filter rentang tanggal memakai `whereBetween('tanggal_main', [...])` dan hanya menghitung transaksi berstatus `lunas` atau `selesai`.
 
 ### 5.4 Alur Status Transaksi
 
@@ -714,7 +717,7 @@ sequenceDiagram
 
 - **Header-detail + `DB::transaction`:** T1 dan T3 menyimpan header `transaksi` dan detail per jam `detail_transaksi` dalam satu transaksi database. Jika salah satu insert gagal, seluruh proses dibatalkan.
 - **Dua role:** T1 melibatkan User yang membuat booking dan Pemilik yang dapat membatalkan transaksi di venue miliknya, ditambah scheduler yang menyelesaikan transaksi; T2 hanya melibatkan User sebagai pembayar (Pemilik/Admin bersifat read-only). T3 hanya melibatkan Pemilik dan scheduler karena customer walk-in tidak memiliki akun.
-- **Query Builder:** kode saat ini belum memiliki laporan `join`/`groupBy`/`selectRaw`. Dashboard hanya memakai agregat Eloquent. Jika dosen mewajibkan laporan Query Builder, fitur ini harus ditambahkan sebelum README diklaim lengkap.
+- **Query Builder:** dashboard masih memakai agregat Eloquent, sedangkan halaman `/admin/laporan` memakai `DB::table()` dengan `join`, `groupBy`, `groupByRaw`, dan `selectRaw` untuk rekap per venue, per jenis lapangan, dan per bulan.
 - **Atomisitas:** pembatalan transaksi di controller menghapus detail/pembayaran lalu mengubah status tanpa `DB::transaction`. Pembayaran T2 juga menulis `pembayaran` dan update status secara berurutan. Secara fungsional fitur berjalan, tetapi belum atomik jika terjadi kegagalan di tengah proses.
 
 ---
@@ -855,7 +858,7 @@ Khusus unit test:
 php artisan test --testsuite=Unit
 ```
 
-Repositori memiliki 42 feature test dan 12 unit test. Unit test di `tests/Unit` menguji label status/badge transaksi serta fallback role pengguna. Seluruh suite sudah diverifikasi dengan `php artisan test`: **54 test, 308 assertion, semuanya lulus** pada 10 Desember 2026.
+Repositori memiliki 60 feature test dan 12 unit test. Unit test di `tests/Unit` menguji label status/badge transaksi serta fallback role pengguna. Seluruh suite sudah diverifikasi dengan `php artisan test`: **72 test, 354 assertion, semuanya lulus** pada 10 Desember 2026.
 
 ### 6.7 Docker
 
@@ -1016,7 +1019,7 @@ Aplikasi dan scheduler dapat berjalan sebagai dua proses terpisah. Scheduler men
 │   ├── web.php                    # Route publik, user, owner, admin
 │   └── console.php                # Scheduled tasks
 ├── tests/
-│   ├── Feature/                   # 42 feature test
+│   ├── Feature/                   # 60 feature test
 │   └── Unit/                      # 12 unit test label model
 ├── docker-compose.yml             # Aplikasi + PostgreSQL
 ├── Dockerfile                     # Image produksi multi-stage
@@ -1049,8 +1052,12 @@ Test yang tersedia:
 | `DatabaseSeederTest` | Seeder tidak menggandakan data saat dijalankan ulang |
 | `TransaksiSeederTest` | Konsistensi 10 transaksi demo: status, total, pembayaran, rating, detail |
 | `tests/Unit/ModelLabelTest.php` | Label status/badge transaksi dan fallback nama role pengguna (12 unit test) |
+| `PencarianMasterTest` | Pencarian jenis lapangan, venue admin, venue owner, dan lapangan owner |
+| `LaporanRekapTest` | Halaman laporan admin, ketepatan ringkasan, rekap per venue, akses pemilik ditolak |
+| `ResetPasswordTest` | Halaman lupa password, pengiriman tautan, token valid/palsu, perubahan password |
+| `WilayahCrudTest` | Pencarian wilayah, rename provinsi/kota, proteksi hapus relasi |
 
-Seluruh suite sudah diverifikasi pada 10 Desember 2026: `php artisan test` menghasilkan **54 test lulus dengan 308 assertion**. Feature test mencakup autentikasi, halaman publik/user/owner/admin, booking online, booking manual, pembayaran, rating, foto, dan seeder. Unit test mencakup label status/badge transaksi serta fallback nama role pengguna.
+Seluruh suite sudah diverifikasi pada 10 Desember 2026: `php artisan test` menghasilkan **72 test lulus dengan 354 assertion**. Feature test mencakup autentikasi, halaman publik/user/owner/admin, booking online, booking manual, pembayaran, rating, foto, seeder, pencarian master, laporan Query Builder, reset password, dan CRUD wilayah. Unit test mencakup label status/badge transaksi serta fallback nama role pengguna.
 
 ---
 
@@ -1109,23 +1116,23 @@ Detail service, volume, healthcheck, dan domain Railway berada di luar repositor
 
 ---
 
-## Lampiran E: Catatan dan ISI MANUAL
+## Lampiran E: Catatan Implementasi
 
-Live demo, `docker-compose.yml`, `tests/Unit`, dan sinkronisasi test sudah tersedia. Penanda yang masih perlu dilengkapi tim:
+Semua kebutuhan UAS yang sebelumnya ditandai sebagai tugas manual sudah diimplementasikan dan diuji:
 
-| No | Penanda | Lokasi | Tindakan |
-| --- | --- | --- | --- |
-| 1 | `[ISI MANUAL: laporan Query Builder join/groupBy]` | Bagian 5.3/5.6 | Tambahkan halaman laporan Query Builder jika diwajibkan UAS |
-| 2 | `[ISI MANUAL: pencarian teks pada M1–M3]` | Bagian 5.1 | Tambahkan input pencarian dan query `where like` |
-| 3 | `[ISI MANUAL: pagination pada M1–M3]` | Bagian 5.1 | Ubah `get()` menjadi `paginate()` dan tampilkan `links()` |
-| 4 | `[ISI MANUAL: route /lupa-password dan alur reset password]` | Bagian 3 | Daftarkan route reset password jika fitur ini diwajibkan |
-| 5 | `[ISI MANUAL: update/delete wilayah M3]` | Bagian 5.1 | Tambahkan route update/delete jika master wilayah diwajibkan CRUD penuh |
+| Kebutuhan | Status | Bukti |
+| --- | --- | --- |
+| Laporan Query Builder (`join`/`groupBy`/`selectRaw`) | Selesai | `Admin\LaporanController`, `GET /admin/laporan`, `tests/Feature/LaporanRekapTest.php` |
+| Pencarian teks M1–M3 | Selesai | `whereLike()` pada jenis lapangan, venue, lapangan, provinsi, kota, kecamatan |
+| Pagination M1–M3 | Selesai | `paginate()` + `withQueryString()` + `links()` di setiap daftar |
+| Alur lupa password | Selesai | `PasswordResetController`, `/lupa-password`, `/reset-password/{token}`, `tests/Feature/ResetPasswordTest.php` |
+| Update/delete wilayah M3 | Selesai | `PUT`/`DELETE` provinsi, kota, kecamatan + proteksi relasi, `tests/Feature/WilayahCrudTest.php` |
 
 ### Ringkasan Kondisi Saat Ini
 
-- **Sudah ada:** live demo, autentikasi session, RBAC 3 role, CRUD jenis lapangan, CRUD venue/lapangan/foto, jadwal operasional, master wilayah, booking online, pembayaran, booking manual, rating, dashboard agregat, scheduler, 42 feature test, 12 unit test (54 test lulus), `Dockerfile`, dan `docker-compose.yml`.
-- **Belum ada:** laporan Query Builder `join/groupBy`, pencarian/pagination master, dan route reset password yang terhubung.
-- **Perlu diperbaiki:** tautan “Lupa password?” di halaman login saat ini belum memiliki alur reset password; lengkapi jika fitur tersebut diwajibkan.
+- **Sudah ada:** live demo, autentikasi session, RBAC 3 role, CRUD jenis lapangan, CRUD venue/lapangan/foto, jadwal operasional, CRUD wilayah, booking online, pembayaran, booking manual, rating, dashboard agregat, laporan Query Builder, reset password, scheduler, 60 feature test, 12 unit test (72 test lulus), `Dockerfile`, dan `docker-compose.yml`.
+- **Catatan teknis:** pembayaran T2 dan pembatalan transaksi belum dibungkus `DB::transaction`, sehingga belum atomik jika terjadi kegagalan di tengah proses. Perilaku ini didokumentasikan pada bagian 5.6 dan tidak memengaruhi hasil pengujian.
+- **Mail:** `.env.example` memakai `MAIL_MAILER=log`, jadi tautan reset password tertulis di `storage/logs/laravel.log`. Untuk produksi, ganti ke SMTP agar email benar-benar terkirim.
 
 ---
 
