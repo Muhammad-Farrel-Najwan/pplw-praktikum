@@ -43,7 +43,8 @@ class AutentikasiTest extends TestCase
         $this->assertSame('user', session('users_role'));
         $this->assertSame(Roles::query()->where('nama', 'user')->value('id'), session('users_role_id'));
 
-        $this->get(route('dashboard'))->assertOk();
+        $this->get(route('dashboard'))->assertRedirect(route('profil.edit'));
+        $this->get(route('profil.edit'))->assertOk();
     }
 
     public function test_user_biasa_tidak_bisa_mengakses_area_owner(): void

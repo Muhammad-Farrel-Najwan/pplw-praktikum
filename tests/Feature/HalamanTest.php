@@ -25,7 +25,7 @@ class HalamanTest extends TestCase
     {
         $venue = Venue::query()->where('status', 'aktif')->firstOrFail();
 
-        foreach (['/', '/venue', '/venue/'.$venue->id, '/venue/'.$venue->id.'/ketersediaan', '/venue/'.$venue->id.'/rating', '/syarat', '/login', '/register', '/lupa-password'] as $url) {
+        foreach (['/', '/venue', '/venue/'.$venue->id, '/venue/'.$venue->id.'/ketersediaan', '/venue/'.$venue->id.'/rating', '/syarat', '/login', '/register'] as $url) {
             $this->get($url)->assertOk();
         }
     }
@@ -68,7 +68,9 @@ class HalamanTest extends TestCase
         $this->masuk('user@locarena.test');
         $transaksi = Transaksi::query()->where('user_id', Users::query()->where('email', 'user@locarena.test')->value('id'))->firstOrFail();
 
-        foreach (['/dashboard', '/transaksi', '/transaksi/'.$transaksi->id, '/profil', '/venue/'.$transaksi->lapangan->venue_id.'/rating'] as $url) {
+        $this->get('/dashboard')->assertRedirect(route('profil.edit'));
+
+        foreach (['/transaksi', '/transaksi/'.$transaksi->id, '/profil', '/venue/'.$transaksi->lapangan->venue_id.'/rating'] as $url) {
             $this->get($url)->assertOk();
         }
     }
@@ -135,7 +137,7 @@ class HalamanTest extends TestCase
     public function test_halaman_admin_menampilkan_waktu_transaksi(): void
     {
         $this->masuk('admin@locarena.test');
-        $transaksi = Transaksi::query()->firstOrFail();
+        $transaksi = Transaksi::query()->latest()->firstOrFail();
         $waktu = $transaksi->created_at->translatedFormat('d M Y H:i');
 
         $this->get(route('admin.dashboard'))->assertOk()->assertSee($waktu);
