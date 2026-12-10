@@ -6,14 +6,44 @@
 @section('content')
     <x-page-header title="Master wilayah" description="Referensi provinsi, kota/kabupaten, dan kecamatan untuk venue." />
 
-    <form method="GET" action="{{ route('admin.wilayah.index') }}" class="mb-5 flex flex-wrap items-end gap-3">
-        <div>
-            <label class="form-label" for="q">Cari wilayah</label>
-            <input id="q" name="q" type="search" value="{{ $q }}" class="form-input w-72" placeholder="Nama provinsi, kota, atau kecamatan">
+    <form method="GET" action="{{ route('admin.wilayah.index') }}" class="mb-5 card card-body">
+        <div class="flex flex-wrap items-end gap-3">
+            <div>
+                <label class="form-label" for="q">Cari wilayah</label>
+                <input id="q" name="q" type="search" value="{{ $q }}" class="form-input w-60" placeholder="Nama provinsi, kota, atau kecamatan">
+            </div>
+            <div>
+                <label class="form-label" for="provinsi_id">Provinsi</label>
+                <select id="provinsi_id" name="provinsi_id" class="form-input w-56"
+                        onchange="document.getElementById('kota_id').value=''; this.form.submit()">
+                    <option value="">Semua provinsi</option>
+                    @foreach ($semuaProvinsi as $item)
+                        <option value="{{ $item->id }}" @selected($provinsiId === $item->id)>{{ $item->nama }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div>
+                <label class="form-label" for="kota_id">Kota/Kabupaten</label>
+                <select id="kota_id" name="kota_id" class="form-input w-56" @disabled($kotaFilter->isEmpty()) onchange="this.form.submit()">
+                    <option value="">{{ $kotaFilter->isEmpty() ? 'Pilih provinsi dulu' : 'Semua kota' }}</option>
+                    @foreach ($kotaFilter as $item)
+                        <option value="{{ $item->id }}" @selected($kotaId === $item->id)>{{ $item->nama }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <button type="submit" class="btn-secondary">Terapkan</button>
+            @if ($q !== '' || $provinsiId !== null)
+                <a href="{{ route('admin.wilayah.index') }}" class="py-2 text-sm font-semibold text-ink-500">Reset</a>
+            @endif
         </div>
-        <button type="submit" class="btn-secondary">Cari</button>
-        @if ($q !== '')
-            <a href="{{ route('admin.wilayah.index') }}" class="py-2 text-sm font-semibold text-ink-500">Reset</a>
+
+        @if ($provinsiId !== null)
+            <p class="mt-3 text-xs text-ink-500">
+                Menampilkan kota dan kecamatan di
+                <span class="font-semibold text-ink-700">{{ $semuaProvinsi->firstWhere('id', $provinsiId)?->nama }}</span>@if ($kotaId !== null), kota
+                    <span class="font-semibold text-ink-700">{{ $kotaFilter->firstWhere('id', $kotaId)?->nama }}</span>
+                @endif.
+            </p>
         @endif
     </form>
 
@@ -46,17 +76,20 @@
             <h2 class="text-base font-bold text-ink-900">Tambah kecamatan</h2>
             <form method="POST" action="{{ route('admin.wilayah.kecamatan') }}" class="mt-4 space-y-2">
                 @csrf
-                <select name="kota_id" class="form-input" required>
-                    <option value="">Pilih kota</option>
-                    @foreach ($semuaKota as $item)
-                        <option value="{{ $item->id }}">{{ $item->nama }} ({{ $item->provinsi?->nama }})</option>
+                <select name="kota_id" class="form-input" required @disabled($kotaFilter->isEmpty())>
+                    <option value="">{{ $kotaFilter->isEmpty() ? 'Pilih provinsi dulu di filter atas' : 'Pilih kota' }}</option>
+                    @foreach ($kotaFilter as $item)
+                        <option value="{{ $item->id }}" @selected($kotaId === $item->id)>{{ $item->nama }}</option>
                     @endforeach
                 </select>
                 <div class="flex gap-2">
-                    <input type="text" name="nama" class="form-input" placeholder="Nama kecamatan" required>
-                    <button type="submit" class="btn-primary">Tambah</button>
+                    <input type="text" name="nama" class="form-input" placeholder="Nama kecamatan" required @disabled($kotaFilter->isEmpty())>
+                    <button type="submit" class="btn-primary" @disabled($kotaFilter->isEmpty())>Tambah</button>
                 </div>
             </form>
+            @if ($kotaFilter->isEmpty())
+                <p class="mt-2 text-xs text-ink-400">Pilih provinsi pada filter di atas untuk memilih kota.</p>
+            @endif
         </div>
     </div>
 

@@ -17,6 +17,19 @@ class WilayahController extends Controller
     public function index(Request $request): View
     {
         $q = trim((string) $request->query('q', ''));
+        $provinsiId = $request->integer('provinsi_id') ?: null;
+        $kotaId = $request->integer('kota_id') ?: null;
+
+        // Kota menentukan provinsi agar filter tetap konsisten.
+        if ($kotaId !== null) {
+            $kotaTerpilih = Kota::query()->find($kotaId);
+
+            if ($kotaTerpilih === null) {
+                $kotaId = null;
+            } else {
+                $provinsiId = $kotaTerpilih->provinsi_id;
+            }
+        }
 
         $provinsi = Provinsi::query()
             ->withCount('kota')
@@ -28,6 +41,7 @@ class WilayahController extends Controller
         $kota = Kota::query()
             ->with('provinsi')
             ->withCount('kecamatan')
+            ->when($provinsiId !== null, fn ($query) => $query->where('provinsi_id', $provinsiId))
             ->when($q !== '', fn ($query) => $query->where(function ($sub) use ($q) {
                 $sub->whereLike('nama', '%'.$q.'%')
                     ->orWhereHas('provinsi', fn ($provinsi) => $provinsi->whereLike('nama', '%'.$q.'%'));
@@ -38,6 +52,11 @@ class WilayahController extends Controller
 
         $kecamatan = Kecamatan::query()
             ->with('kota.provinsi')
+            ->when($kotaId !== null, fn ($query) => $query->where('kota_id', $kotaId))
+            ->when($kotaId === null && $provinsiId !== null, fn ($query) => $query->whereHas(
+                'kota',
+                fn ($kota) => $kota->where('provinsi_id', $provinsiId)
+            ))
             ->when($q !== '', fn ($query) => $query->where(function ($sub) use ($q) {
                 $sub->whereLike('nama', '%'.$q.'%')
                     ->orWhereHas('kota', fn ($kota) => $kota->whereLike('nama', '%'.$q.'%'));
@@ -51,7 +70,11 @@ class WilayahController extends Controller
             'kota' => $kota,
             'kecamatan' => $kecamatan,
             'semuaProvinsi' => Provinsi::query()->orderBy('nama')->get(),
-            'semuaKota' => Kota::query()->with('provinsi')->orderBy('nama')->get(),
+            'kotaFilter' => $provinsiId !== null
+                ? Kota::query()->where('provinsi_id', $provinsiId)->orderBy('nama')->get()
+                : collect(),
+            'provinsiId' => $provinsiId,
+            'kotaId' => $kotaId,
             'q' => $q,
         ]);
     }
