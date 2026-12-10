@@ -26,6 +26,5 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 .dockerignore
-docker-compose.yml
 Dockerfile
 nginx.conf
