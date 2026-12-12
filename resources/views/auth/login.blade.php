@@ -18,7 +18,7 @@
         <div>
             <div class="flex items-center justify-between">
                 <label for="password" class="form-label">Password</label>
-                <a href="{{ route('password.request') }}" class="text-xs font-semibold text-brand-600 hover:text-brand-700">Lupa password?</a>
+                <a href="{{ route('login') }}" class="text-xs font-semibold text-brand-600 hover:text-brand-700">Lupa password?</a>
             </div>
             <x-password-input required />
             @error('password') <p class="form-error">{{ $message }}</p> @enderror
